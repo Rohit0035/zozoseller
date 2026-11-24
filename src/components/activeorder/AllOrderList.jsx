@@ -25,6 +25,7 @@ import MultiInvoicePdf from "./MultipleInvoicePdf";
 import axios from "axios";
 import { FaFileInvoice, FaQrcode, FaShippingFast } from "react-icons/fa";
 import { showToast } from "../ToastifyNotification";
+import OrderFilter from "./OrderFilter";
 
 const AllOrderList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
   const dispatch = useDispatch();
@@ -327,12 +328,13 @@ const AllOrderList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
     <div>
       <Row className="mt-2">
         <Col md="6">
-          <input
+          {/* <input
             className="form-control"
             placeholder="Search..."
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
-          />
+          /> */}
+          <OrderFilter/>
         </Col>
 
         <Col md="6">

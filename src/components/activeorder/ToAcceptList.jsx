@@ -14,6 +14,7 @@ import { Document, PDFDownloadLink } from "@react-pdf/renderer";
 import InvoicePdf from "./InvoicePdf";
 import { UpdateVendorOrderStatus } from "../../api/vendorOrderAPI";
 import { useDispatch } from "react-redux";
+import OrderFilter from "./OrderFilter";
 
 // ✅ Keep same structure
 const allColumns = (generateQr, downloadQR, handleStatusUpdate) => [
@@ -239,16 +240,10 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
   return (
     <div>
       <Row className="mt-2">
-        <Col md="4">
-          <input
-            className="form-control"
-            placeholder="Search..."
-            value={filterText}
-            onChange={(e) => setFilterText(e.target.value)}
-          />
+         <Col md="12">
+          <OrderFilter/>
         </Col>
-
-        <Col md="8">
+        <Col md="12">
           <div className="d-flex justify-content-end">
 
             {/* Columns */}

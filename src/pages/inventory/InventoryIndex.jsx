@@ -7,6 +7,7 @@ import {
   Card,
   CardBody,
   Col,
+  Input,
   Row,
 } from "reactstrap";
 import { RiArrowDropDownLine } from "react-icons/ri";
@@ -412,12 +413,22 @@ const InventoryIndex = () => {
           <div className="d-flex align-items-end justify-content-end">
             {/* Customize Columns Dropdown */}
             <div className="position-relative me-2">
-              <Link
+              {/* <Link
                 to="/fbz-inventory"
-                className="btn btn-warning text-white btn-sm me-2"
+                className="btn btn-primary text-white btn-sm me-2"
               >
                 FBZ Inventory
-              </Link>
+              </Link> */}
+              <Input
+                type="select"
+                bsSize="sm"
+                className="w-auto d-inline-block me-2 inventory-select bg-light"
+              // value={inventoryType}
+              // onChange={(e) => setInventoryType(e.target.value)}
+              >
+                <option value="seller">Seller Inventory</option>
+                <option value="fbz">FBZ Inventory</option>
+              </Input>
               <button
                 className="btn btn-outline-primary text-white btn-sm"
                 style={{ backgroundColor: "#02339a" }}

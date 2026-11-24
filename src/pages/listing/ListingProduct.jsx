@@ -41,6 +41,7 @@ import "react-perfect-scrollbar/dist/css/styles.css";
 import AddListingVideoOffcanvas from "./AddListingVideoOffcanvas";
 import { GoVideo } from "react-icons/go";
 import ListingDetailsSidebar from "./ListingDetailsSidebar";
+import PriceSettlementPopover from "./PriceSettlementPopover"
 
 
 
@@ -99,33 +100,50 @@ const ListingProduct = ({ setListingCounts, activeFilter }) => {
             sortable: true,
             width: '300px',
             cell: row => (
-                <Link
-                    to="void:javascript(0);" className='text-dark text-decoration-none'
-                    onClick={() => setDetailsOpen(true)}
-                >
-                    <div className="d-flex align-items-center gap-2 py-2">
-                        <img
-                            // src={`http://localhost:5000/${row.images?.mainImage}`}
-                            src={ProImg}
-                            alt={row.name}
-                            width="50"
-                            height="50"
-                            className="rounded-2"
-                            style={{ objectFit: "cover" }}
-                            onError={(e) => {
-                                console.log("Image failed:", e.target.src);
-                            }}
-                        />
 
-                        <span className="fw-medium text-line">
-                            {row.name}
-                        </span>
-                    </div>
-                </Link>
+                <div className="d-flex align-items-center gap-2 py-2">
+                    <img
+                        // src={`http://localhost:5000/${row.images?.mainImage}`}
+                        src={ProImg}
+                        alt={row.name}
+                        width="50"
+                        height="50"
+                        className="rounded-2"
+                        style={{ objectFit: "cover" }}
+                        onError={(e) => {
+                            console.log("Image failed:", e.target.src);
+                        }}
+                    />
+
+                    <span className="fw-medium text-line">
+                        {row.name}
+                    </span>
+                </div>
 
             ),
         },
-        { name: 'SKU', selector: row => row.sku, sortable: true },
+        {
+            name: 'SKU',
+            selector: row => row.sku,
+            sortable: true,
+            width: '180px',
+            cell: row => (
+                <Link
+                    to="void:javascript(0);"
+                    className="text-dark text-decoration-none"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        setDetailsOpen(true);
+                    }}
+                >
+                    {row.sku}
+                    <br />
+                    <small className="text-muted" style={{ fontSize: "10px" }}>
+                        Click here to view details
+                    </small>
+                </Link>
+            )
+        },
         { name: 'Creation Time', selector: row => row.createdAt, sortable: true },
         { name: 'Update Time', selector: row => row.updatedAt, sortable: true },
         { name: 'Sales', selector: row => row.sales || 0, sortable: true },
@@ -138,111 +156,20 @@ const ListingProduct = ({ setListingCounts, activeFilter }) => {
             minWidth: '180px',
             cell: row => (
                 <>
-                    <div className="d-flex align-items-center gap-2">
-                        <div>
-                            <div className="fw-semibold text-dark">
-                                ₹3099
-                            </div>
-                            <small className="text-muted">
-                                Sale: ₹613.89
-                            </small>
-                        </div>
-
-                        <FaPencilAlt
-                            size={12}
-                            className="txt-st"
-                            id="listing-price-edit"
-                            role="button"
-                            style={{ cursor: 'pointer' }}
-                        />
-                    </div>
-
-                    <UncontrolledPopover
-                        trigger="click"
-                        placement="right"
-                        target="listing-price-edit"
-                        className="border-0 shadow-sm"
-                    // style={{ minWidth: '340px', maxWidth: '380px' }}
-                    >
-                        <PopoverHeader className="small fw-semibold">
-                            Update Listing Price
-                        </PopoverHeader>
-
-                        <PopoverBody className="p-0">
-                            <PerfectScrollbar
-                                options={{ suppressScrollX: true }}
-                                style={{ maxHeight: '400px' }}
-                            >
-                                <div className="p-3">
-                                    <Row className="g-2">
-
-                                        <Col xs="6">
-                                            <Label className="small fw-semibold">
-                                                Regular Price (₹)
-                                            </Label>
-                                            <Input type="number" defaultValue={3099} />
-                                        </Col>
-
-                                        <Col xs="6">
-                                            <Label className="small fw-semibold">
-                                                Product Price (₹)
-                                            </Label>
-                                            <Input type="number" defaultValue={613.89} />
-                                        </Col>
-
-                                        <Col xs="6">
-                                            <Label className="small fw-semibold">
-                                                Commission Rate (%)
-                                            </Label>
-                                            <Input type="number" defaultValue={35} />
-                                        </Col>
-
-                                        <Col xs="6">
-                                            <Label className="small fw-semibold">
-                                                Commission Amount (₹)
-                                            </Label>
-                                            <Input type="number" defaultValue={542.15} />
-                                        </Col>
-
-                                        <Col xs="6">
-                                            <Label className="small fw-semibold">
-                                                GST Amount (₹)
-                                            </Label>
-                                            <Input type="number" defaultValue={376.41} />
-                                        </Col>
-
-                                        <Col xs="6">
-                                            <Label className="small fw-semibold">
-                                                TCS Amount (₹)
-                                            </Label>
-                                            <Input type="number" defaultValue={1.55} />
-                                        </Col>
-
-                                        <Col xs="6">
-                                            <Label className="small fw-semibold">
-                                                Shipping Charge (₹)
-                                            </Label>
-                                            <Input type="number" defaultValue={15} />
-                                        </Col>
-
-                                        <Col xs="6">
-                                            <Label className="small fw-semibold">
-                                                Sale Price (₹)
-                                            </Label>
-                                            <Input type="number" defaultValue={1549} />
-                                        </Col>
-
-                                    </Row>
+                    <Link to="javascript:void(0);" className='text-dark text-decoration-none'>
+                        <div className="d-flex align-items-center gap-2" id="listing-price-edit">
+                            <div>
+                                <div className="fw-semibold text-dark">
+                                    ₹3099
                                 </div>
-                            </PerfectScrollbar>
-
-                            <div className="border-top p-3">
-                                <Button color="primary" size="sm" block>
-                                    Apply Changes
-                                </Button>
+                                <small className="text-muted">
+                                    Sale: ₹613.89
+                                </small>
                             </div>
-                        </PopoverBody>
-                    </UncontrolledPopover>
+                            {/* price popover */}
+                            <PriceSettlementPopover />
+                        </div>
+                    </Link>
                 </>
             ),
         },
@@ -428,7 +355,7 @@ const ListingProduct = ({ setListingCounts, activeFilter }) => {
                                     Create Settlement plan
                                 </DropdownItem>
 
-                                <DropdownItem  onClick={() => setVideoOpen(true)} className='small'>
+                                <DropdownItem onClick={() => setVideoOpen(true)} className='small'>
                                     Add Video
                                 </DropdownItem>
 
@@ -737,68 +664,7 @@ const ListingProduct = ({ setListingCounts, activeFilter }) => {
                     </Col>
                     <Col md="5">
                         <div className="d-flex align-items-end justify-content-end py-2">
-                            <div className="position-relative me-2">
-                                {selectedRows.length > 0 && (
-                                    <>
-                                        <Button
-                                            className='me-2'
-                                            color="danger"
-                                            size="sm"
-                                            onClick={handleBulkDelete}
-                                        >
-                                            Delete All ({selectedRows.length})
-                                        </Button>
-                                        <Button
-                                            color="danger"
-                                            size="sm"
-                                            className="me-2"
-                                            onClick={handleDeleteCurrentPage}
-                                        >
-                                            Delete Current Page ({currentPageCount})
-                                        </Button>
-                                    </>
-                                )}
-                                {/* <button className="btn btn-outline-secondary text-white btn-sm" style={{ backgroundColor: '#02339a' }} onClick={() => setSortDropdownOpen(!sortDropdownOpen)}>
-                                Sort By <RiArrowDropDownLine size={20} />
-                            </button>
-                            {sortDropdownOpen && (
-                                <div
-                                    className="position-absolute bg-white border rounded shadow-sm mt-1 p-2"
-                                    style={{ width: '200px', zIndex: 1000, cursor: 'pointer' }}
-                                >
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('name', 'asc')}>
-                                        Product Title (ASC)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('name', 'desc')}>
-                                        Product Title (DESC)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('createdAt', 'desc')}>
-                                        Creation Time (Newest)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('createdAt', 'asc')}>
-                                        Creation Time (Oldest)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('updatedAt', 'desc')}>
-                                        Update Time (Newest)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('updatedAt', 'asc')}>
-                                        Update Time (Oldest)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('sales', 'desc')}>
-                                        Sales (Highest)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('sales', 'asc')}>
-                                        Sales (Lowest)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('stockQty', 'desc')}>
-                                        Stock (Highest)
-                                    </div>
-                                    <div className="dropdown-item" onClick={() => handleSortSelect('stockQty', 'asc')}>
-                                        Stock (Lowest)
-                                    </div>
-                                </div>
-                            )} */}
-                            </div>
+
                             {/* Customize Columns Dropdown */}
                             <div className="position-relative me-2">
                                 <button className="btn btn-outline-primary text-white btn-sm" style={{ backgroundColor: '#02339a' }} onClick={() => setDropdownOpen(!dropdownOpen)}>
@@ -849,6 +715,70 @@ const ListingProduct = ({ setListingCounts, activeFilter }) => {
                             {/* action dropdown */}
                             <ListDropActions />
 
+                        </div>
+                    </Col>
+                    <Col>
+                        <div className="position-relative me-2 text-end">
+                            {selectedRows.length > 0 && (
+                                <>
+                                    <Button
+                                        className='me-2'
+                                        color="danger"
+                                        size="sm"
+                                        onClick={handleBulkDelete}
+                                    >
+                                        Delete All ({selectedRows.length})
+                                    </Button>
+                                    <Button
+                                        color="danger"
+                                        size="sm"
+                                        className="me-2"
+                                        onClick={handleDeleteCurrentPage}
+                                    >
+                                        Delete Current Page ({currentPageCount})
+                                    </Button>
+                                </>
+                            )}
+                            {/* <button className="btn btn-outline-secondary text-white btn-sm" style={{ backgroundColor: '#02339a' }} onClick={() => setSortDropdownOpen(!sortDropdownOpen)}>
+                                Sort By <RiArrowDropDownLine size={20} />
+                            </button>
+                            {sortDropdownOpen && (
+                                <div
+                                    className="position-absolute bg-white border rounded shadow-sm mt-1 p-2"
+                                    style={{ width: '200px', zIndex: 1000, cursor: 'pointer' }}
+                                >
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('name', 'asc')}>
+                                        Product Title (ASC)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('name', 'desc')}>
+                                        Product Title (DESC)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('createdAt', 'desc')}>
+                                        Creation Time (Newest)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('createdAt', 'asc')}>
+                                        Creation Time (Oldest)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('updatedAt', 'desc')}>
+                                        Update Time (Newest)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('updatedAt', 'asc')}>
+                                        Update Time (Oldest)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('sales', 'desc')}>
+                                        Sales (Highest)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('sales', 'asc')}>
+                                        Sales (Lowest)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('stockQty', 'desc')}>
+                                        Stock (Highest)
+                                    </div>
+                                    <div className="dropdown-item" onClick={() => handleSortSelect('stockQty', 'asc')}>
+                                        Stock (Lowest)
+                                    </div>
+                                </div>
+                            )} */}
                         </div>
                     </Col>
                 </Row>

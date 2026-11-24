@@ -44,7 +44,7 @@ const sidebarMenu = [
     submenu: [
       { label: "My Listings", path: "/listing" },
       { label: "Add New Listings", path: "/addlisting" },
-      { label: "Rack Approval Requests", path: "/trackapprovalrequests" },
+      { label: "Track Approval Requests", path: "/trackapprovalrequests" },
 
       // { label: 'My Audits', path: '/myaudits' },
       { label: 'Selection Insights', path: '/' },

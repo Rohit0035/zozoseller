@@ -16,6 +16,7 @@ import { GetBrandById, GetBrands } from '../../../api/brandAPI';
 import { useDispatch } from 'react-redux';
 import { IMAGE_URL } from '../../../utils/api-config';
 import { CheckVendorBrand, GetVendorApprovedBrands } from '../../../api/vendorBrandAPI';
+import AddVendorBrandModal from './AddVendorBrandModal';
 
 const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataChange }) => {
     const [brandNameInput, setBrandNameInput] = useState('');
@@ -127,6 +128,9 @@ const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataCh
         setCurrentStep(prev => prev + 1); // Move to the next step
     };
 
+        const [modal, setModal] = useState(false);
+
+
     return (
         <>
             <Row>
@@ -202,7 +206,14 @@ const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataCh
                                     </Link>
                                 ))
                             ) : (
-                                <p className="text-muted">No recently used brands.</p>
+                                <p className="text-muted">
+                                    No recently used brands. 
+                                    <span className='ms-2'>
+                                        <Button  onClick={() => setModal(true)} className='btn- btn-primary btn-sm border-0'>
+                                            Apply for Brand
+                                         </Button>
+                                    </span>
+                                </p>
                             )}
                         </CardBody>
                     </Card>
@@ -278,6 +289,12 @@ const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataCh
                     </Card>
                 </Col>
             </Row>
+
+            {/* add bard model */}
+             <AddVendorBrandModal
+                isOpen={modal}
+                toggle={() => setModal(false)}
+            />
         </>
     );
 };

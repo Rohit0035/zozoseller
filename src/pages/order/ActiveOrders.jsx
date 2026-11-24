@@ -19,6 +19,7 @@ import { GetVendorOrders } from '../../api/vendorOrderAPI';
 import { showToast } from '../../components/ToastifyNotification';
 import { useDispatch } from 'react-redux';
 import { formatDate } from 'date-fns';
+import ZozoKartFeedback from '../../components/activeorder/ZozoKartFeedback';
 
 const warehouseOptions = [
     { value: 'WH001', label: 'Warehouse - New York' },
@@ -283,6 +284,10 @@ const ActiveOrders = () => {
                             View FBZ Orders
                         </Link>
                     </Col>
+                </Col>
+
+                <Col lg="12">
+                   <ZozoKartFeedback/>
                 </Col>
             </Row>
 

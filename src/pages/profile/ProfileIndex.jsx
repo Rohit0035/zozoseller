@@ -140,7 +140,7 @@ const ProfileIndex = () => {
 									</AccordionBody>
 								</AccordionItem>
 
-								{/* Bank Details Section */}
+								{/* Brand Details Section */}
 								<AccordionItem className="mb-2 shadow-sm">
 									<AccordionHeader targetId="brandDetails" onClick={() => handleToggle("brandDetails")}>
 										<div className="d-flex align-items-center">
