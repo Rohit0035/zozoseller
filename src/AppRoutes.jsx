@@ -5,6 +5,7 @@ import CancelOrder from "./pages/order/CancelOrder";
 import ReturnOrder from "./pages/order/ReturnOrder";
 import CancellationsAndReturns from "./pages/order/CancellationsAndReturns";
 import CustomerReturnsReduction from "./pages/order/CustomerReturnsReduction";
+import ReturnsInsights from "./pages/order/ReturnsInsights";
 import AddListingIndex from "./pages/listing/addlisting/AddListingIndex";
 import AddListingBulkIndex from "./pages/listing/addbulklisting/AddListingBulkIndex";
 import { useSelector } from "react-redux";
@@ -228,6 +229,15 @@ export default function AppRoutes() {
           element={
             <PrivateRoute>
               <CustomerReturnsReduction />
+            </PrivateRoute>
+          }
+        />
+
+         <Route
+          path="/returns-insights"
+          element={
+            <PrivateRoute>
+              <ReturnsInsights/>
             </PrivateRoute>
           }
         />

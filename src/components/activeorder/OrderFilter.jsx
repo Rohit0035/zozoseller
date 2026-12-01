@@ -1,275 +1,359 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+
 import {
+    Container,
+    Row,
+    Col,
     Button,
-    Dropdown,
-    DropdownToggle,
-    DropdownMenu,
     Input,
+    Label,
+    FormGroup,
     InputGroup,
     InputGroupText,
 } from "reactstrap";
 
+import Select from "react-select";
 import DatePicker from "react-datepicker";
+import PerfectScrollbar from "react-perfect-scrollbar";
 
 import {
-    FiSliders,
-    FiChevronDown,
-    FiSearch,
     FiCalendar,
+    FiRefreshCw,
+    FiFilter,
 } from "react-icons/fi";
 
 import "react-datepicker/dist/react-datepicker.css";
 
 const OrderFilter = ({ onApply, totalOrders = 4 }) => {
 
-    const [openFilter, setOpenFilter] = useState("");
+    // Dropdown filters
+    const [fulfilmentType, setFulfilmentType] = useState(null);
+    const [cancellationType, setCancellationType] = useState(null);
 
-    const [orderDateRange, setOrderDateRange] = useState([null, null]);
-    const [dispatchDateRange, setDispatchDateRange] = useState([null, null]);
+    // Checkbox filters
+    const [preCancellation, setPreCancellation] = useState([]);
+    const [sellerCancellation, setSellerCancellation] = useState([]);
+    const [specialFilters, setSpecialFilters] = useState([]);
 
-    const [orderStartDate, orderEndDate] = orderDateRange;
-    const [dispatchStartDate, dispatchEndDate] = dispatchDateRange;
+    // Date filters
+    const [orderCancellation, setOrderCancellation] = useState([null, null]);
+    const [orderApproval, setOrderApproval] = useState([null, null]);
 
-    const [selectedStatus, setSelectedStatus] = useState([]);
-    const [statusSearch, setStatusSearch] = useState("");
-
-    const statusOptions = [
-        "Pickup Complete",
-        "Dispatched",
-        "Shipped",
+    // Select options
+    const fulfilmentOptions = [
+        { label: "Packed", value: "Packed" },
+        { label: "Ready to Dispatch", value: "Ready to Dispatch" },
+        { label: "Shipped", value: "Shipped" },
+        { label: "Pickup Complete", value: "Pickup Complete" },
     ];
 
-    const toggleFilter = (name) => {
-        setOpenFilter(prev => prev === name ? "" : name);
-    };
+    const cancellationOptions = [
+        { label: "Courier Return", value: "Courier Return" },
+        { label: "Buyer Cancellation", value: "Buyer Cancellation" },
+        { label: "Seller Cancellation", value: "Seller Cancellation" },
+        { label: "Damaged Shipment", value: "Damaged Shipment" },
+    ];
 
-    const toggleStatus = (status) => {
-        setSelectedStatus(prev =>
-            prev.includes(status)
-                ? prev.filter(item => item !== status)
-                : [...prev, status]
+    // Checkbox handler
+    const handleCheckbox = (value, state, setState) => {
+        setState((prev) =>
+            prev.includes(value)
+                ? prev.filter((item) => item !== value)
+                : [...prev, value]
         );
     };
 
-    const applyFilters = () => {
-        const filters = {
-            orderDateRange: {
-                startDate: orderStartDate,
-                endDate: orderEndDate,
-            },
-            readyForDispatch: {
-                startDate: dispatchStartDate,
-                endDate: dispatchEndDate,
-            },
-            status: selectedStatus,
-        };
+    // Filter data
+    const filterValues = {
+        fulfilmentType: fulfilmentType?.value || "",
+        preCancellation,
+        cancellationType: cancellationType?.value || "",
+        sellerCancellation,
 
-        onApply?.(filters);
-        setOpenFilter("");
+        orderCancellation: {
+            startDate: orderCancellation[0],
+            endDate: orderCancellation[1],
+        },
+
+        orderApproval: {
+            startDate: orderApproval[0],
+            endDate: orderApproval[1],
+        },
+
+        specialFilters,
     };
 
-    const formatDateRange = (start, end) => {
-        if (!start) return "";
+    // Apply filters automatically
+    useEffect(() => {
+        onApply?.(filterValues);
+    }, [
+        fulfilmentType,
+        preCancellation,
+        cancellationType,
+        sellerCancellation,
+        orderCancellation,
+        orderApproval,
+        specialFilters,
+    ]);
 
-        const format = date =>
-            date.toLocaleDateString("en-IN", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-            });
-
-        return end
-            ? `${format(start)} - ${format(end)}`
-            : format(start);
+    // Reset all filters
+    const resetFilters = () => {
+        setFulfilmentType(null);
+        setPreCancellation([]);
+        setCancellationType(null);
+        setSellerCancellation([]);
+        setOrderCancellation([null, null]);
+        setOrderApproval([null, null]);
+        setSpecialFilters([]);
     };
 
-    const renderDateFilter = (name, label, dateRange, setDateRange) => {
+    // Reusable checkbox
+    const renderCheckbox = (label, value, state, setState) => (
+        <FormGroup check className="mb-2">
+            <Input
+                type="checkbox"
+                className="me-2"
+                checked={state.includes(value)}
+                onChange={() =>
+                    handleCheckbox(value, state, setState)
+                }
+            />
+
+            <Label check className="mb-0">
+                {label}
+            </Label>
+        </FormGroup>
+    );
+
+    // Reusable date range
+    const renderDateFilter = (label, dateRange, setDateRange) => {
         const [startDate, endDate] = dateRange;
 
         return (
-            <Dropdown
-                isOpen={openFilter === name}
-                toggle={() => toggleFilter(name)}
-            >
-                <DropdownToggle
-                    tag="button"
-                    color="light"
-                    className="btn btn-light border d-flex align-items-center rounded-0"
-                >
-                    <span>
-                        {label}
-                        {startDate && (
-                            <small className="text-primary ms-1">
-                                ({formatDateRange(startDate, endDate)})
-                            </small>
-                        )}
-                    </span>
-                    <FiChevronDown size={15} />
-                </DropdownToggle>
+            <FormGroup className="mb-3">
 
-                <DropdownMenu className="p-0">
-                    <div className="p-3 border-bottom d-flex align-items-center gap-2 fw-semibold small">
-                        <FiCalendar size={12} />
-                        Select {label}
-                    </div>
+                <Label className="fw-semibold text-secondary mb-2">
+                    {label}
+                </Label>
 
-                    <div className="p-2">
-                        <DatePicker
-                            selectsRange
-                            startDate={startDate}
-                            endDate={endDate}
-                            onChange={setDateRange}
-                            monthsShown={1}
-                            inline
-                            showDisabledMonthNavigation
-                            calendarStartDay={1}
-                        />
-                    </div>
+                <InputGroup>
 
-                    <div className="p-2 border-top d-flex justify-content-between">
-                        <Button
-                            color="link"
-                            size="sm"
-                            onClick={() => setDateRange([null, null])}
-                        >
-                            Clear
-                        </Button>
+                    <DatePicker
+                        selectsRange
+                        startDate={startDate}
+                        endDate={endDate}
+                        onChange={(dates) => setDateRange(dates)}
+                        dateFormat="dd/MM/yyyy"
+                        placeholderText="On / From-To"
+                        customInput={
+                            <Input
+                                readOnly
+                                className="bg-white"
+                            />
+                        }
+                        isClearable
+                    />
 
-                        <Button
-                            color="primary"
-                            size="sm"
-                            onClick={() => setOpenFilter("")}
-                        >
-                            Done
-                        </Button>
-                    </div>
-                </DropdownMenu>
-            </Dropdown>
+                    <InputGroupText className="bg-white">
+                        <FiCalendar />
+                    </InputGroupText>
+
+                </InputGroup>
+
+            </FormGroup>
         );
     };
 
     return (
-        <div className="w-100">
+        < >
 
-            <div className="d-flex align-items-center flex-wrap">
+            <Row className="g-0">
 
-                {/* FILTER ICON */}
-                <Button
-                    color="light"
-                    className="border d-flex align-items-center justify-content-center rounded-0 py-2"
-                    onClick={() => toggleFilter("all")}
-                    title="Filters"
-                >
-                    <FiSliders size={20} />
-                </Button>
+                <Col xs="12">
 
-                {/* ORDER DATE RANGE */}
-                {renderDateFilter(
-                    "orderDate",
-                    "Order Date Range",
-                    orderDateRange,
-                    setOrderDateRange
-                )}
+                    <div className="border-end bg-white" style={{height:"400px"}}>
 
-                {/* READY FOR DISPATCH */}
-                {renderDateFilter(
-                    "dispatchDate",
-                    "Ready for Dispatch On",
-                    dispatchDateRange,
-                    setDispatchDateRange
-                )}
+                        <PerfectScrollbar
+                            options={{
+                                suppressScrollX: true,
+                                wheelPropagation: false,
+                            }}
+                            // className="vh-100"
+                        >
 
-                {/* STATUS */}
-                <Dropdown
-                    isOpen={openFilter === "status"}
-                    toggle={() => toggleFilter("status")}
-                >
-                    <DropdownToggle
-                        tag="button"
-                        className="btn btn-light border d-flex align-items-center gap-2"
-                    >
-                        Status
+                            <div className="p-3">
 
-                        {selectedStatus.length > 0 && (
-                            <span className="badge bg-primary rounded-pill">
-                                {selectedStatus.length}
-                            </span>
-                        )}
+                                {/* FILTER HEADER */}
+                                <div className="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
 
-                        <FiChevronDown size={15} />
-                    </DropdownToggle>
+                                    <div className="d-flex align-items-center gap-2 text-st fw-bold">
+                                        <FiFilter />
+                                        FILTER
+                                    </div>
 
-                    <DropdownMenu className="p-2" style={{ minWidth: "240px" }}>
-
-                        <InputGroup className="mb-2">
-                            <Input
-                                placeholder="Search Parameter"
-                                value={statusSearch}
-                                onChange={e => setStatusSearch(e.target.value)}
-                            />
-                            <InputGroupText>
-                                <FiSearch />
-                            </InputGroupText>
-                        </InputGroup>
-
-                        <div className="d-flex flex-column gap-2 py-2">
-                            {statusOptions
-                                .filter(status =>
-                                    status.toLowerCase().includes(
-                                        statusSearch.toLowerCase()
-                                    )
-                                )
-                                .map(status => (
-                                    <label
-                                        key={status}
-                                        className="d-flex justify-content-between align-items-center"
+                                    <Button
+                                        color="link"
+                                        className="p-0 text-st text-decoration-none"
+                                        onClick={resetFilters}
                                     >
-                                        <span>{status}</span>
-                                        <Input
-                                            type="checkbox"
-                                            className="m-0"
-                                            checked={selectedStatus.includes(status)}
-                                            onChange={() => toggleStatus(status)}
-                                        />
-                                    </label>
-                                ))}
-                        </div>
+                                        RESET
+                                    </Button>
 
-                        <div className="border-top pt-2 d-flex justify-content-between">
-                            <Button
-                                color="link"
-                                size="sm"
-                                onClick={() => setSelectedStatus([])}
-                            >
-                                Clear
-                            </Button>
+                                </div>
 
-                            <Button
-                                color="link"
-                                size="sm"
-                                onClick={() => setOpenFilter("")}
-                            >
-                                Done
-                            </Button>
-                        </div>
+                                {/* FULFILMENT TYPE */}
+                                <FormGroup className="mb-4">
 
-                    </DropdownMenu>
-                </Dropdown>
+                                    <Label className="fw-semibold text-secondary mb-2">
+                                        FULFILMENT TYPE
+                                    </Label>
 
-                {/* APPLY */}
-                <Button
-                    color="primary"
-                    onClick={applyFilters}
-                >
-                    Apply
-                </Button>
+                                    <Select
+                                        options={fulfilmentOptions}
+                                        value={fulfilmentType}
+                                        onChange={setFulfilmentType}
+                                        placeholder="All"
+                                        isClearable
+                                        isSearchable
+                                    />
 
-                
+                                </FormGroup>
 
-            </div>
-            
-        </div>
+                                {/* PRE CANCELLATION STATUS */}
+                                <FormGroup className="mb-4">
+
+                                    <Label className="fw-semibold text-secondary mb-2">
+                                        PRE CANCELLATION STATUS
+                                    </Label>
+
+                                    {renderCheckbox(
+                                        "Packed",
+                                        "Packed",
+                                        preCancellation,
+                                        setPreCancellation
+                                    )}
+
+                                    {renderCheckbox(
+                                        "Ready to Dispatch",
+                                        "Ready to Dispatch",
+                                        preCancellation,
+                                        setPreCancellation
+                                    )}
+
+                                </FormGroup>
+
+                                {/* CANCELLATION TYPE */}
+                                <FormGroup className="mb-4">
+
+                                    <Label className="fw-semibold text-secondary mb-2">
+                                        CANCELLATION TYPE
+                                    </Label>
+
+                                    <Select
+                                        options={cancellationOptions}
+                                        value={cancellationType}
+                                        onChange={setCancellationType}
+                                        placeholder="All"
+                                        isClearable
+                                        isSearchable
+                                    />
+
+                                </FormGroup>
+
+                                {/* SELLER CANCELLATION */}
+                                <FormGroup className="mb-4">
+
+                                    <Label className="fw-semibold text-secondary mb-2">
+                                        SELLER CANCELLATION
+                                    </Label>
+
+                                    {renderCheckbox(
+                                        "Self",
+                                        "Self",
+                                        sellerCancellation,
+                                        setSellerCancellation
+                                    )}
+
+                                    {renderCheckbox(
+                                        "RTS Breach",
+                                        "RTS Breach",
+                                        sellerCancellation,
+                                        setSellerCancellation
+                                    )}
+
+                                    {renderCheckbox(
+                                        "Reattempt Breach",
+                                        "Reattempt Breach",
+                                        sellerCancellation,
+                                        setSellerCancellation
+                                    )}
+
+                                </FormGroup>
+
+                                {/* ORDER CANCELLATION */}
+                                {renderDateFilter(
+                                    "ORDER CANCELLATION",
+                                    orderCancellation,
+                                    setOrderCancellation
+                                )}
+
+                                {/* ORDER APPROVAL */}
+                                {renderDateFilter(
+                                    "ORDER APPROVAL",
+                                    orderApproval,
+                                    setOrderApproval
+                                )}
+
+                                {/* SPECIAL FILTERS */}
+                                <FormGroup className="mb-4">
+
+                                    <Label className="fw-semibold text-secondary mb-2">
+                                        SPECIAL FILTERS
+                                    </Label>
+
+                                    {renderCheckbox(
+                                        "Logistics Returns",
+                                        "Logistics Returns",
+                                        specialFilters,
+                                        setSpecialFilters
+                                    )}
+
+                                </FormGroup>
+
+                                {/* FOOTER */}
+                                <div className="border-top pt-3">
+
+                                    <div className="d-flex align-items-center justify-content-between">
+
+                                        <span className="text-secondary">
+                                            {totalOrders} Orders
+                                        </span>
+
+                                        <Button
+                                            color="link"
+                                            className="p-0 text-decoration-none"
+                                            onClick={resetFilters}
+                                        >
+                                            <FiRefreshCw className="me-1" />
+                                            Clear All
+                                        </Button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </PerfectScrollbar>
+
+                    </div>
+
+                </Col>
+
+            </Row>
+
+        </>
     );
 };
 

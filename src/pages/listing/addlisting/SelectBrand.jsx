@@ -17,6 +17,8 @@ import { useDispatch } from 'react-redux';
 import { IMAGE_URL } from '../../../utils/api-config';
 import { CheckVendorBrand, GetVendorApprovedBrands } from '../../../api/vendorBrandAPI';
 import AddVendorBrandModal from './AddVendorBrandModal';
+import Select from "react-select";
+
 
 const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataChange }) => {
     const [brandNameInput, setBrandNameInput] = useState('');
@@ -128,7 +130,7 @@ const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataCh
         setCurrentStep(prev => prev + 1); // Move to the next step
     };
 
-        const [modal, setModal] = useState(false);
+    const [modal, setModal] = useState(false);
 
 
     return (
@@ -140,33 +142,37 @@ const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataCh
                         <CardBody>
                             <h5>Check for the Brand you want to sell</h5>
                             <FormGroup className="gap-2 mt-3">
-                                <InputGroup>
-                                    <Input
-                                        type="select"
-                                        value={confirmedBrandId || ''}
-                                        onChange={(e) => {
-                                            const selectedId = e.target.value;
-                                            const selectedBrand = vendorApprovedBrands.find(
-                                                (b) => b._id === selectedId
-                                            );
+                                <Select
+                                    placeholder="Select a brand"
+                                    isSearchable
+                                    isClearable
+                                    options={vendorApprovedBrands.map((brand) => ({
+                                        value: brand._id,
+                                        label: brand.name,
+                                    }))}
+                                    value={
+                                        vendorApprovedBrands
+                                            .filter((brand) => brand._id === confirmedBrandId)
+                                            .map((brand) => ({
+                                                value: brand._id,
+                                                label: brand.name,
+                                            }))[0] || null
+                                    }
+                                    onChange={(selectedOption) => {
+                                        const selectedId = selectedOption?.value || '';
 
-                                            setConfirmedBrandId(selectedId);
-                                            setBrandNameInput(selectedBrand?.name || '');
-                                            setCheckedBrandStatus('success');
-                                            onListingDataChange({ brandId: selectedId });
-                                        }}
-                                    >
-                                        <option value="">Select a brand</option>
-                                        {vendorApprovedBrands.map((brand) => (
-                                            <option key={brand._id} value={brand._id}>
-                                                {brand.name}
-                                            </option>
-                                        ))}
-                                    </Input>
-                                    {/* <Button color="primary" onClick={handleBrandCheck}>
-                                        Check Brand
-                                    </Button> */}
-                                </InputGroup>
+                                        const selectedBrand = vendorApprovedBrands.find(
+                                            (b) => b._id === selectedId
+                                        );
+
+                                        setConfirmedBrandId(selectedId);
+                                        setBrandNameInput(selectedBrand?.name || '');
+                                        setCheckedBrandStatus(selectedId ? 'success' : '');
+                                        onListingDataChange({ brandId: selectedId });
+                                    }}
+                                    noOptionsMessage={() => "No brands found"}
+                                />
+
                             </FormGroup>
 
                             {checkedBrandStatus === 'success' && (
@@ -207,11 +213,11 @@ const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataCh
                                 ))
                             ) : (
                                 <p className="text-muted">
-                                    No recently used brands. 
+                                    No recently used brands.
                                     <span className='ms-2'>
-                                        <Button  onClick={() => setModal(true)} className='btn- btn-primary btn-sm border-0'>
+                                        <Button onClick={() => setModal(true)} className='btn- btn-primary btn-sm border-0'>
                                             Apply for Brand
-                                         </Button>
+                                        </Button>
                                     </span>
                                 </p>
                             )}
@@ -291,7 +297,7 @@ const SelectBrand = ({ currentStep, setCurrentStep, listingData, onListingDataCh
             </Row>
 
             {/* add bard model */}
-             <AddVendorBrandModal
+            <AddVendorBrandModal
                 isOpen={modal}
                 toggle={() => setModal(false)}
             />

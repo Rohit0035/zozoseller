@@ -28,6 +28,72 @@
     padding-bottom: 5px !important;
 }
 
+.cursor-pointer {
+  cursor: pointer;
+}
+
+
+/* daterange css start */
+
+.date-range-wrapper {
+  position: relative;
+  display: inline-block;
+  overflow: visible;
+}
+.date-range-toggle {
+  white-space: nowrap;
+}
+.date-range-menu {
+  width: 570px !important;
+  max-width: calc(100vw - 30px);
+  padding: 16px !important;
+  margin-top: 5px !important;
+  z-index: 1055 !important;
+  overflow: visible !important;
+}
+.date-range-calendar {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.date-range-calendar .react-datepicker {
+  display: flex;
+  border: none;
+  font-family: inherit;
+}
+
+.date-range-calendar .react-datepicker__month-container {
+  float: none;
+}
+
+.date-range-calendar .react-datepicker__month-container
+  + .react-datepicker__month-container {
+  margin-left: 10px;
+}
+.date-range-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #dee2e6;
+}
+@media (max-width: 600px) {
+  .date-range-menu {
+    width: calc(100vw - 30px) !important;
+    min-width: 0 !important;
+  }
+
+  .date-range-calendar .react-datepicker {
+    width: max-content;
+  }
+}
+/* date range css close */
+
+
+
 @media only screen and (max-width: 600px) {
     .hm-sch-bx{
       width: 90%;

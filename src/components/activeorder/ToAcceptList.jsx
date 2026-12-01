@@ -15,21 +15,101 @@ import InvoicePdf from "./InvoicePdf";
 import { UpdateVendorOrderStatus } from "../../api/vendorOrderAPI";
 import { useDispatch } from "react-redux";
 import OrderFilter from "./OrderFilter";
+import { FiCopy } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import ProImg from "../../assets/images/seller/pro-1.jpg";
+import OrderDetailsModal from "./OrderDetailsModal";
+
 
 // ✅ Keep same structure
 const allColumns = (generateQr, downloadQR, handleStatusUpdate) => [
   {
-  name: "S.No.",
-  cell: (row, index) => index + 1,
-  width: "80px"
-},
+    name: "S.No.",
+    cell: (row, index) => index + 1,
+    width: "80px"
+  },
 
-  { name: "Order ID", selector: row => row.orderUniqueId, sortable: true },
+  {
+    name: "Order ID",
+    sortable: true,
+    cell: (row) => (
+      <div className="d-flex align-items-center gap-2">
+        <Link
+          to="#"
+           onClick={(e) => {
+                        e.preventDefault();
+                        onViewOrder();
+                    }}
+          className="text-st text-decoration-none"
+        >
+          {row.orderUniqueId}
+        </Link>
+
+        <FiCopy
+          size={12}
+          className="text-gray-500 ms-2"
+          style={{ cursor: "pointer" }}
+          title="Copy Order ID"
+          onClick={(e) => {
+            e.stopPropagation();
+            navigator.clipboard?.writeText(row.orderUniqueId);
+          }}
+        />
+      </div>
+    ),
+  },
 
   {
     name: "Product Information",
-    selector: row => row.productInfo,
-    sortable: true
+    width: "300px",
+    sortable: true,
+    cell: (row) => (
+      <Link to="/" className="text-decoration-none text-dark">
+        <div className="d-flex align-items-center gap-2 py-1">
+          <span
+            className="bg-light p-1 text-center rounded-1"
+            style={{
+              width: "50px",
+              height: "30px"
+            }}
+          >
+            1
+          </span>
+
+          <img
+            src={ProImg}
+            alt="Product"
+            style={{
+              width: "45px",
+              height: "45px",
+              objectFit: "contain"
+            }}
+          />
+
+          <div style={{ minWidth: 0 }}>
+            <div
+              style={{
+                display: "-webkit-box",
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                lineHeight: "18px"
+              }}
+            >
+              {row.productInfo}
+            </div>
+
+            <div
+              className="small"
+              style={{ whiteSpace: "nowrap" }}
+            >
+              SKU ID: {row.skuId} | FSN: {row.fsn}
+            </div>
+          </div>
+        </div>
+      </Link>
+    )
   },
 
   { name: "Amount", selector: row => row.amount, sortable: true, right: true },
@@ -90,13 +170,13 @@ const allColumns = (generateQr, downloadQR, handleStatusUpdate) => [
       <div className="d-flex justify-content-end">
         <button
           className="btn btn-sm btn-primary"
-          onClick={() => handleStatusUpdate(row.id,"Pending Labels")}
+          onClick={() => handleStatusUpdate(row.id, "Pending Labels")}
         >
           <FaCheck />Mark RTD
         </button>
         <button
           className="btn btn-sm btn-danger"
-          onClick={() => handleStatusUpdate(row.id,"Cancelled")}
+          onClick={() => handleStatusUpdate(row.id, "Cancelled")}
         >
           <FaCheck />Mark Cancelled
         </button>
@@ -117,7 +197,7 @@ const presets = {
   ]
 };
 
-const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
+const ToAcceptList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
   const dispatch = useDispatch();
 
   const [visibleColumns, setVisibleColumns] = useState(presets["Default View"]);
@@ -130,6 +210,21 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
     order: "desc"
   });
 
+
+
+   // Order Details Modal State
+      const [orderModal, setOrderModal] = useState(false);
+  
+      // Open Order Details Modal
+      const handleViewOrder = () => {
+          setOrderModal(true);
+      };
+  
+      // Close Order Details Modal
+      const toggleOrderModal = () => {
+          setOrderModal(false);
+      };
+
   // ================= HELPERS =================
 
   const generateQr = async (value) => {
@@ -138,13 +233,14 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
 
   const downloadQR = async (row) => {
     const qr = await generateQr(
-					JSON.stringify({
-						orderUniqueId:
-							row.orderUniqueId,
-						subOrderUniqueId:
-							row.subOrderUniqueId,
-						skuNo: row.skuNo,})
-				);
+      JSON.stringify({
+        orderUniqueId:
+          row.orderUniqueId,
+        subOrderUniqueId:
+          row.subOrderUniqueId,
+        skuNo: row.skuNo,
+      })
+    );
 
     const link = document.createElement("a");
     link.href = qr;
@@ -152,7 +248,7 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
     link.click();
   };
 
-  const handleStatusUpdate = async (id,status) => {
+  const handleStatusUpdate = async (id, status) => {
     dispatch({ type: "loader", loader: true });
 
     try {
@@ -187,8 +283,8 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
       );
 
       fetchOrders({
-          orderStatus: ALL_ALLOWED_STATUSES
-        });
+        orderStatus: ALL_ALLOWED_STATUSES
+      });
       setSelectedRows([]); // clear selection after update
     } finally {
       dispatch({ type: "loader", loader: false });
@@ -238,10 +334,11 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
   // ================= UI =================
 
   return (
+
     <div>
       <Row className="mt-2">
-         <Col md="12">
-          <OrderFilter/>
+        <Col md="12">
+          <OrderFilter />
         </Col>
         <Col md="12">
           <div className="d-flex justify-content-end">
@@ -272,10 +369,10 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
 
               {dropdownOpen && (
                 <div className="position-absolute bg-white border p-2 shadow" style={{
-                    maxHeight: "250px",
-                    overflowY: "auto",
-                    zIndex: 1000
-                  }}>
+                  maxHeight: "250px",
+                  overflowY: "auto",
+                  zIndex: 1000
+                }}>
                   {presets["Default View"].map(col => (
                     <label key={col}>
                       <input
@@ -310,6 +407,7 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
             columns={columnsToShow}
             data={filteredData}
             pagination
+            striped
             selectableRows
             onSelectedRowsChange={handleRowSelected}
             highlightOnHover
@@ -317,7 +415,15 @@ const ToAcceptList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
           />
         </CardBody>
       </Card>
+
+      {/* Order Details Modal */}
+      <OrderDetailsModal
+        isOpen={orderModal}
+        toggle={toggleOrderModal}
+      />
+
     </div>
+
   );
 };
 
