@@ -12,6 +12,36 @@ import { useSelector } from "react-redux";
 import EditListingIndex from "./pages/listing/editlisting/EditListingIndex";
 import ChangePassword from "./pages/ChangePassword";
 import FBZInventoryIndex from "./pages/inventory/FBZInventoryIndex";
+import CancellationsInsights from "./pages/order/CancellationsInsights";
+
+
+// cancellation
+const ReasonWiseBreakupCancellation = lazy(() => import("./components/cancellationsinsights/ReasonWiseBreakupCancellation"));
+
+// payment/report
+const PaymentReport = lazy(() => import("./components/payments/Reports"));
+const PaymentDetails = lazy(() => import("./pages/payment/PaymentDetails"));
+
+// earning summary report
+const EarningsSummary = lazy(() => import("./pages/earningsummary/EarningsSummary"));
+
+// ratecard
+const RateCardIndex = lazy(() => import("./pages/ratecard/RateCardIndex"));
+
+// Paymentshedule
+const PaymentScheduleIndex = lazy(() => import("./pages/paymentschedule/PaymentScheduleIndex"));
+
+// spf
+const SPFClaimsIndex = lazy(() => import("./pages/spfclaims/SPFClaimsIndex"));
+
+// mytickets page
+const MyTicketsIndex = lazy(() => import("./pages/mytickets/MyTicketsIndex"));
+const ViewSupportTicket = lazy(() => import("./pages/mytickets/ViewSupportTicket"));
+
+// serviceprovider
+const ServiceProviderIndex = lazy(() => import("./pages/serviceprovider/ServiceProviderIndex"));
+
+
 
 // Lazy loaded pages
 const Dashboard = lazy(() => import("./pages/Dashboard"));
@@ -233,11 +263,111 @@ export default function AppRoutes() {
           }
         />
 
-         <Route
+        <Route
           path="/returns-insights"
           element={
             <PrivateRoute>
-              <ReturnsInsights/>
+              <ReturnsInsights />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/cancellations-insights"
+          element={
+            <PrivateRoute>
+              <CancellationsInsights />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/reason-wise-breakup-cancellation"
+          element={
+            <PrivateRoute>
+              <ReasonWiseBreakupCancellation />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/payment-report"
+          element={
+            <PrivateRoute>
+              <PaymentReport />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/payment-detail"
+          element={
+            <PrivateRoute>
+              <PaymentDetails />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/earning-summary"
+          element={
+            <PrivateRoute>
+              <EarningsSummary />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/spaclaims"
+          element={
+            <PrivateRoute>
+              <SPFClaimsIndex />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/mytickets"
+          element={
+            <PrivateRoute>
+              <MyTicketsIndex />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/view-tickets"
+          element={
+            <PrivateRoute>
+              <ViewSupportTicket />
+            </PrivateRoute>
+          }
+        />
+
+
+        <Route
+          path="/service-provider"
+          element={
+            <PrivateRoute>
+              <ServiceProviderIndex />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/rate-card"
+          element={
+            <PrivateRoute>
+              <RateCardIndex />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/payment-schedule"
+          element={
+            <PrivateRoute>
+              <PaymentScheduleIndex />
             </PrivateRoute>
           }
         />

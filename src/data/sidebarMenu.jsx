@@ -51,6 +51,24 @@ const sidebarMenu = [
       // { label: 'Fashion Trends', path: '/' },
     ]
   },
+  
+  {
+    icon: <GrOrderedList />,
+    label: "Order ",
+    submenu: [
+      { label: "Active Orders", path: "/activeorder" },
+      { label: "Returns", path: "/return-order" },
+      { label: "Cancellations", path: "/cancel-order" },
+      {
+        label: "Returns Insights",
+        path: "/returns-insights"
+      },
+      {
+        label: "Cancellations Insights",
+        path: "/cancellations-insights"
+      }
+    ]
+  },
   {
     icon: <FaDatabase />,
     label: "Inventory ",
@@ -60,32 +78,16 @@ const sidebarMenu = [
     ]
   },
   {
-    icon: <GrOrderedList />,
-    label: "Order ",
-    submenu: [
-      { label: "Active Orders", path: "/activeorder" },
-      { label: "Returns", path: "/return-order" },
-      { label: "Cancellations", path: "/cancel-order" },
-      {
-        label: "Customer Returns Reduction",
-        path: "/customer-return-reduction"
-      },
-      {
-        label: "Cancellations & Logistics Returns",
-        path: "/returncancellogistic"
-      }
-    ]
-  },
-  {
     icon: <FaCreditCard />,
     label: "Payments",
     submenu: [
       { label: "Payments Overview", path: "/payments-overview" },
-      { label: "Previous Payments", path: "/previous-payment" },
-      { label: "Search Order Settlements", path: "/settlement-dashboard" },
-      { label: "Invoices", path: "/invoices" },
-      { label: "Statements", path: "/statements" },
-      { label: "Services Transaction History", path: "/service-transaction" }
+      { label: "Earnings Summary", path: "/earning-summary" },
+      { label: "Order-wise Settlements", path: "/settlement-dashboard" },
+      { label: "Services Transaction History", path: "/service-transaction" },
+      { label: "Seller Protection Fund (SPF)", path: "/spaclaims" },
+      // { label: "Invoices", path: "/invoices" },
+      // { label: "Statements", path: "/statements" },
       // { label: 'Seller Protection Fund (SPF)', path: '/' }
     ]
   },

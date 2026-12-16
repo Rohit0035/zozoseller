@@ -698,7 +698,7 @@ const ReturnOrder = () => {
                                 <DateRangeFilter />
                             </Col>
                         </Row>
-                        <Row className="row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mb-3">
+                        <Row className="row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 mb-3">
                             {counters.map((item, index) => (
                                 <Col key={index}>
                                     <Link to="#" className='text-decoration-none'>

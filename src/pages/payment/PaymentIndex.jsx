@@ -1,11 +1,23 @@
-import React from 'react';
+import React, { useState } from "react";
 import { Link } from 'react-router-dom';
-import { Breadcrumb, BreadcrumbItem, Button, Col, Nav, Row } from 'reactstrap';
+import { Breadcrumb, BreadcrumbItem, Button, Col, Container, Nav, Row } from 'reactstrap';
 import UpcomingPayments from './UpcomingPayments';
+import EarningsSummary from '../../components/payments/EarningsSummary';
+import HelpfulLinks from '../../components/payments/HelpfulLinks';
+import GrowYourBusiness from '../../components/payments/GrowYourBusiness';
+import SettlementSidebar from '../../components/payments/SettlementSidebar';
 
 const PaymentIndex = () => {
+
+    const [settlementOpen, setSettlementOpen] = useState(false);
+
+    const toggleSettlement = () => {
+        setSettlementOpen((prev) => !prev);
+    };
+
     return (
         <>
+
             <Row>
                 <Col md="6">
                     <Breadcrumb className='my-2'>
@@ -19,22 +31,40 @@ const PaymentIndex = () => {
                 </Col>
                 <Col md="6">
                     <div className='d-flex justify-content-end justify-content-md-end'>
-                        <Link to="/settlement-dashboard" className='btn btn-primary btn-sm'>Search Order Settlements</Link>
+                        <Link to="/payment-report" className='btn btn-light bg-light border btn-sm me-1'>Download Invoice / Reports</Link>
+                        <Link to="#" onClick={() => setSettlementOpen(true)} className='btn btn-light bg-light border btn-sm me-1'>View Statements</Link>
+                        <Link to="/settlement-dashboard" className='btn btn-primary btn-sm'>View Order-wise Settlements</Link>
                     </div>
                 </Col>
             </Row>
 
             <Row>
-                <Nav className='bg-danger bg-opacity-10 px-2 py-2'>
-                    Your payment is blocked as your bank account is not verified. Please verify the same to start receiving the payments.<Link to="/">Verify Now</Link>
-                </Nav>
+                <Col lg="12">
+                    <EarningsSummary />
+                </Col>
             </Row>
 
-             <Row className='mt-3'>
-               <Col md="12">
-                  <UpcomingPayments/>
-               </Col>
+
+            <Row className='mt-3'>
+                <Col md="12">
+                    <UpcomingPayments />
+                </Col>
             </Row>
+
+
+            <Row className='mt-4'>
+                <HelpfulLinks />
+            </Row>
+
+            <Row className='mt-4 mb-3'>
+                <GrowYourBusiness />
+            </Row>
+
+            {/* SettlementSidebar  */}
+            <SettlementSidebar
+                isOpen={settlementOpen}
+                toggle={toggleSettlement}
+            />
         </>
     );
 };

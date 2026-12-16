@@ -26,6 +26,7 @@ import { useDispatch } from "react-redux";
 import QRCode from "qrcode";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 import InvoicePdf from "./InvoicePdf";
+import OrderListFilter from "./OrderListFilter";
 
 
 // ================= TABLE COLUMNS =================
@@ -244,7 +245,7 @@ const UpcomingOrderList = ({
                 <Row className="mt-2">
 
                     <Col md="12">
-                        <OrderFilter />
+                        <OrderListFilter />
                     </Col>
 
                     <Col md="12">

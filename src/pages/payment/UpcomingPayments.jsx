@@ -5,6 +5,7 @@ import {
 import { FaCircleInfo, FaList } from 'react-icons/fa6';
 import { PaymentOverview } from '../../api/paymentAPI'; // Your API call
 import { showToast } from '../../components/ToastifyNotification';
+import PaymentStatus from '../../components/payments/PaymentStatus';
 
 const UpcomingPayments = () => {
   const [selectedDate, setSelectedDate] = useState('Total'); // Default to 'Total'
@@ -78,6 +79,14 @@ const UpcomingPayments = () => {
         <small className="ms-2 text-muted">(Updated at {new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })})</small>
       </h6>
 
+       {/* payment staus card */}
+      <Row className='mb-3'>
+        <Col md="12">
+          <PaymentStatus />
+        </Col>
+      </Row>
+
+
       <div className="mb-3">
         {dateButtonData?.map(data => (
           <Button
@@ -85,7 +94,7 @@ const UpcomingPayments = () => {
             color={selectedDate === data.dateKey ? 'primary' : 'light'}
             className="me-2 mb-2"
             onClick={() => setSelectedDate(data.dateKey)}
-            // disabled={data.totalAmount === 0 && data.dateKey !== 'Rest' && data.dateKey !== 'Total'} // Disable if no amount for specific date
+          // disabled={data.totalAmount === 0 && data.dateKey !== 'Rest' && data.dateKey !== 'Total'} // Disable if no amount for specific date
           >
             {data.dateKey} (₹{data.totalAmount.toFixed(2)}) {/* Format amount */}
           </Button>
@@ -133,10 +142,10 @@ const UpcomingPayments = () => {
             </Table>
           ) : (
             <Card className="text-center py-5">
-                <CardBody>
-                    <FaList size={36} className="mb-3 text-muted" />
-                    <CardText className="text-muted">No payment data available for {selectedDate}.</CardText>
-                </CardBody>
+              <CardBody>
+                <FaList size={36} className="mb-3 text-muted" />
+                <CardText className="text-muted">No payment data available for {selectedDate}.</CardText>
+              </CardBody>
             </Card>
           )}
 
