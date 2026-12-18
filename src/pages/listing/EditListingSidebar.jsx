@@ -24,6 +24,7 @@ import Proimg from "../../assets/images/seller/pro-1.jpg"
 
 import Select from "react-select";
 import PerfectScrollbar from "react-perfect-scrollbar";
+import VariantSidebarInEdit from "./VariantSidebarInEdit";
 
 const EditListingSidebar = ({ isOpen, toggle }) => {
 
@@ -53,17 +54,16 @@ const EditListingSidebar = ({ isOpen, toggle }) => {
   });
 
   const sections = [
-    { id: "listing-information", label: "Listing Information" },
-    { id: "status-details", label: "Status Details" },
-    { id: "price-details", label: "Price Details" },
-    { id: "inventory-details", label: "Inventory Details" },
-    { id: "shipping-provider", label: "Shipping Provider" },
-    { id: "package-details", label: "Package Details" },
-    { id: "tax-details", label: "Tax Details" },
-    { id: "manufacturing-details", label: "Manufacturing Details" },
-    { id: "manage-variants", label: "Manage Variants" },
+    { id: "listing-information", label: "Listing Information", link: <a href="#listing-information">Listing Information</a> },
+    { id: "status-details", label: "Status Details", link: <a href="#status-details">Status Details</a> },
+    { id: "price-details", label: "Price Details", link: <a href="#price-details">Price Details</a> },
+    { id: "inventory-details", label: "Inventory Details", link: <a href="#inventory-details">Inventory Details</a> },
+    { id: "shipping-provider", label: "Shipping Provider", link: <a href="#shipping-provider">Shipping Provider</a> },
+    { id: "package-details", label: "Package Details", link: <a href="#package-details">Package Details</a> },
+    { id: "tax-details", label: "Tax Details", link: <a href="#tax-details">Tax Details</a> },
+    { id: "manufacturing-details", label: "Manufacturing Details", link: <a href="#manufacturing-details">Manufacturing Details</a> },
+    { id: "manage-variants", label: "Manage Variants", link: <a href="#manage-variants">Manage Variants</a> },
   ];
-
   const options = {
     status: [
       { value: "Active", label: "Active" },
@@ -97,7 +97,7 @@ const EditListingSidebar = ({ isOpen, toggle }) => {
     ],
   };
 
- 
+
 
   const handleChange = (name, value) => {
     setFormData((prev) => ({
@@ -131,6 +131,18 @@ const EditListingSidebar = ({ isOpen, toggle }) => {
   const Info = () => (
     <FiInfo size={13} className="text-primary" />
   );
+
+
+  const [variantOpen, setVariantOpen] = useState(false);
+
+  const toggleVariantSidebar = () => {
+    setVariantOpen((prev) => !prev);
+  };
+
+  const handleAddNewVariant = (product) => {
+    console.log("Add new variant for:", product);
+    // Open your new variant creation flow here.
+  };
 
   const renderInput = (label, name, unit = "", required = false) => (
     <FormGroup className="mb-3">
@@ -252,16 +264,16 @@ const EditListingSidebar = ({ isOpen, toggle }) => {
 
   return (
     <>
-   
+
       <Offcanvas
         isOpen={isOpen}
-  toggle={toggle}
-  direction="end"
-  backdrop="static"
-  style={{
-    width: "90vw",
-    maxWidth: "750px",
-  }}
+        toggle={toggle}
+        direction="end"
+        backdrop="static"
+        style={{
+          width: "90vw",
+          maxWidth: "750px",
+        }}
       >
         <OffcanvasHeader toggle={toggle} className="border-bottom py-2">
           <span className="small fw-semibold">Edit Listing</span>
@@ -275,7 +287,7 @@ const EditListingSidebar = ({ isOpen, toggle }) => {
                 style={{ width: "48px", height: "48px" }}
               >
                 <span className="fs-3">
-                   <img src={Proimg} alt="zozokart" className="w-100 h-100" />
+                  <img src={Proimg} alt="zozokart" className="w-100 h-100" />
                 </span>
               </div>
             </Col>
@@ -540,6 +552,10 @@ const EditListingSidebar = ({ isOpen, toggle }) => {
                       outline
                       color="primary"
                       size="sm"
+                      onClick={() => {
+                        toggle(); 
+                        setVariantOpen(true); 
+                      }}
                     >
                       Go to Manage Variants
                       <FiArrowRight className="ms-2" />
@@ -564,20 +580,16 @@ const EditListingSidebar = ({ isOpen, toggle }) => {
                   >
                     <div className="list-group list-group-flush rounded-0">
                       {sections.map((section) => (
-                        <button
+                        <a
                           key={section.id}
-                          type="button"
-                          onClick={() =>
-                            handleSectionClick(section.id)
-                          }
-                          className={`list-group-item list-group-item-action border-0 rounded-0 py-1 px-2 small text-start ${
-                            activeSection === section.id
-                              ? "text-primary fw-semibold"
-                              : "text-dark"
-                          }`}
+                          href={`#${section.id}`}
+                          className={`list-group-item list-group-item-action border-0 rounded-0 py-1 px-2 small text-start ${activeSection === section.id
+                            ? "text-dark fw-semibold"
+                            : "text-dark"
+                            }`}
                         >
                           {section.label}
-                        </button>
+                        </a>
                       ))}
                     </div>
                   </div>
@@ -587,6 +599,13 @@ const EditListingSidebar = ({ isOpen, toggle }) => {
           </PerfectScrollbar>
         </OffcanvasBody>
       </Offcanvas>
+
+      {/* sidebr for varient  */}
+      <VariantSidebarInEdit
+        isOpen={variantOpen}
+        toggle={toggleVariantSidebar}
+        onAddNewVariant={handleAddNewVariant}
+      />
     </>
   );
 };

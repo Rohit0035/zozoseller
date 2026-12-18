@@ -56,7 +56,7 @@ export default function Header({ toggleSidebar, toggleCollapse }) {
 
   return (
     <>
-      <Navbar className="border-bottom bg-white justify-content-between sticky-top">
+      <Navbar className="border-bottom st-bg justify-content-between sticky-top">
         <div className="d-lg-none d-flex align-items-center">
           <Button color="link" className="d-lg-none" onClick={toggleSidebar}>
             <FaBars color="#02339a" />
@@ -77,10 +77,10 @@ export default function Header({ toggleSidebar, toggleCollapse }) {
             className='bg-transparent text-st border-0 p-0'
           >
             <span className="ms-2">
-              {isCollapsed ? <FaAngleRight size={18} /> : <FaAngleLeft  size={18}/>}
+              {isCollapsed ? <FaAngleRight size={18} className='text-white' /> : <FaAngleLeft className='text-white' size={18}/>}
             </span>
           </Button>
-          <span className="ms-1 fw-bold small fst-italic">
+          <span className="ms-1 fw-bold small text-white fst-italic">
             Seller Hub
           </span>
         </div>
@@ -124,7 +124,7 @@ export default function Header({ toggleSidebar, toggleCollapse }) {
               color="light"
               className="d-flex align-items-center border-0 bg-transparent"
             >
-              <FaUserCircle size={20} color="#02339a" />
+              <FaUserCircle size={20} color="#fff" />
             </DropdownToggle>
             <DropdownMenu end>
               <DropdownItem header>{user?.firstName}</DropdownItem>

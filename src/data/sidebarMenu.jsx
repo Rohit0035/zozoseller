@@ -8,6 +8,17 @@ import {
   FaDatabase,
   FaPaypal
 } from "react-icons/fa";
+
+
+import {
+  MdDashboard,
+  MdInventory2,
+  MdShoppingCart,
+  MdWarehouse,
+  MdAccountBalanceWallet,
+  MdBusinessCenter
+} from "react-icons/md";
+
 import { FaHandDots } from "react-icons/fa6";
 import { GrOrderedList } from "react-icons/gr";
 import { IoIosMore } from "react-icons/io";
@@ -34,13 +45,13 @@ const sidebarMenu = [
   // },
 
   {
-    icon: <FaHome />,
-    label: "Home",
+    icon: <MdDashboard />,
+    label: "Overview",
     path: "/dashboard"
   },
   {
-    icon: <FaList />,
-    label: "Listings",
+    icon: <MdInventory2 />,
+    label: "My Products",
     submenu: [
       { label: "My Listings", path: "/listing" },
       { label: "Add New Listings", path: "/addlisting" },
@@ -53,8 +64,8 @@ const sidebarMenu = [
   },
   
   {
-    icon: <GrOrderedList />,
-    label: "Order ",
+    icon: <MdShoppingCart />,
+    label: "Order Center ",
     submenu: [
       { label: "Active Orders", path: "/activeorder" },
       { label: "Returns", path: "/return-order" },
@@ -70,16 +81,16 @@ const sidebarMenu = [
     ]
   },
   {
-    icon: <FaDatabase />,
-    label: "Inventory ",
+    icon: <MdWarehouse />,
+    label: "Stock Hub ",
     submenu: [
       { label: "Inventory Health", path: "/inventory" },
       { label: "Flipkart Warehouse Onboarding", path: "/warehouse" }
     ]
   },
   {
-    icon: <FaCreditCard />,
-    label: "Payments",
+    icon: <MdAccountBalanceWallet />,
+    label: "Finance",
     submenu: [
       { label: "Payments Overview", path: "/payments-overview" },
       { label: "Earnings Summary", path: "/earning-summary" },
@@ -110,7 +121,7 @@ const sidebarMenu = [
   //     ]
   // },
   {
-    icon: <IoIosMore />,
+    icon: <MdBusinessCenter />,
     label: "More",
     submenu: [
       // {

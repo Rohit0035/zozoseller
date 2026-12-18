@@ -1,45 +1,82 @@
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
 import DataTable from "react-data-table-component";
 import { CSVLink } from "react-csv";
 import {
   Card,
   CardBody,
   Col,
-  Row
+  Row,
+  UncontrolledPopover,
+  PopoverBody,
+  Button,
 } from "reactstrap";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import { FaQrcode, FaFileInvoice, FaShippingFast, FaCheck } from "react-icons/fa";
+import {
+  FaQrcode,
+  FaFileInvoice,
+  FaCheck,
+} from "react-icons/fa";
 import QRCode from "qrcode";
 import { Document, PDFDownloadLink } from "@react-pdf/renderer";
 import InvoicePdf from "./InvoicePdf";
 import { UpdateVendorOrderStatus } from "../../api/vendorOrderAPI";
 import { useDispatch } from "react-redux";
-import OrderFilter from "./OrderFilter";
 import { FiCopy } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import ProImg from "../../assets/images/seller/pro-1.jpg";
 import OrderDetailsModal from "./OrderDetailsModal";
+import OrderListFilter from "./OrderListFilter";
+import { BsThreeDotsVertical } from "react-icons/bs";
 
+// Invoice component
+const InvoiceDownloadCell = ({ row, generateQr }) => {
+  const [qr, setQr] = useState(null);
 
-// ✅ Keep same structure
-const allColumns = (generateQr, downloadQR, handleStatusUpdate) => [
+  useEffect(() => {
+    generateQr(row.orderUniqueId).then(setQr);
+  }, [row.orderUniqueId, generateQr]);
+
+  return (
+    <PDFDownloadLink
+      document={
+        qr && (
+          <Document>
+            <InvoicePdf order={{ ...row.order, qr }} />
+          </Document>
+        )
+      }
+      fileName={`invoice_${row.orderUniqueId}.pdf`}
+      className="btn btn-dark btn-sm"
+    >
+      <FaFileInvoice /> Invoice
+    </PDFDownloadLink>
+  );
+};
+
+// Table Columns
+const allColumns = (
+  generateQr,
+  downloadQR,
+  handleStatusUpdate,
+  handleViewOrder
+) => [
   {
     name: "S.No.",
     cell: (row, index) => index + 1,
-    width: "80px"
+    width: "80px",
   },
-
   {
     name: "Order ID",
     sortable: true,
     cell: (row) => (
       <div className="d-flex align-items-center gap-2">
         <Link
-          to="#"
-           onClick={(e) => {
-                        e.preventDefault();
-                        onViewOrder();
-                    }}
+          to="/"
+          onClick={(e) => {
+            e.preventDefault();
+            handleViewOrder();
+          }}
           className="text-st text-decoration-none"
         >
           {row.orderUniqueId}
@@ -58,71 +95,76 @@ const allColumns = (generateQr, downloadQR, handleStatusUpdate) => [
       </div>
     ),
   },
-
   {
     name: "Product Information",
     width: "300px",
     sortable: true,
     cell: (row) => (
-      <Link to="/" className="text-decoration-none text-dark">
-        <div className="d-flex align-items-center gap-2 py-1">
-          <span
-            className="bg-light p-1 text-center rounded-1"
-            style={{
-              width: "50px",
-              height: "30px"
-            }}
-          >
-            1
-          </span>
-
-          <img
-            src={ProImg}
-            alt="Product"
-            style={{
-              width: "45px",
-              height: "45px",
-              objectFit: "contain"
-            }}
-          />
-
-          <div style={{ minWidth: 0 }}>
-            <div
+      <>
+        <Link to="#" onClick={handleViewOrder} className="text-decoration-none text-dark">
+          <div className="d-flex align-items-center gap-2 py-1">
+            <span
+              className="bg-light p-1 text-center rounded-1"
               style={{
-                display: "-webkit-box",
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: "vertical",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                lineHeight: "18px"
+                width: "50px",
+                height: "30px",
               }}
             >
-              {row.productInfo}
-            </div>
+              1
+            </span>
 
-            <div
-              className="small"
-              style={{ whiteSpace: "nowrap" }}
-            >
-              SKU ID: {row.skuId} | FSN: {row.fsn}
+            <img
+              src={ProImg}
+              alt="Product"
+              style={{
+                width: "45px",
+                height: "45px",
+                objectFit: "contain",
+              }}
+            />
+
+            <div style={{ minWidth: 0 }}>
+              <div
+                style={{
+                  display: "-webkit-box",
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  lineHeight: "18px",
+                }}
+              >
+                {row.productInfo}
+              </div>
+
+              <div
+                className="small"
+                style={{ whiteSpace: "nowrap" }}
+              >
+                SKU ID: {row.skuId} | FSN: {row.fsn}
+              </div>
             </div>
           </div>
-        </div>
-      </Link>
-    )
+        </Link>
+      </>
+    ),
   },
-
-  { name: "Amount", selector: row => row.amount, sortable: true, right: true },
-
+  {
+    name: "Amount",
+    selector: (row) => row.amount,
+    sortable: true,
+    right: true,
+  },
   {
     name: "Dispatch By Date",
-    selector: row => row.dispatchDate,
-    sortable: true
+    selector: (row) => row.dispatchDate,
+    sortable: true,
   },
-
-  { name: "Status", selector: row => row.status, sortable: true },
-
-  // ✅ QR Download
+  {
+    name: "Status",
+    selector: (row) => row.status,
+    sortable: true,
+  },
   {
     name: "QR",
     cell: (row) => (
@@ -132,57 +174,64 @@ const allColumns = (generateQr, downloadQR, handleStatusUpdate) => [
       >
         <FaQrcode /> QR
       </button>
-    )
+    ),
   },
-
-  // ✅ Invoice
   {
     name: "Invoice",
-    cell: (row) => {
-      const [qr, setQr] = React.useState(null);
-
-      React.useEffect(() => {
-        generateQr(row.orderUniqueId).then(setQr);
-      }, [row.orderUniqueId]);
-      console.log(row);
-      return (
-        <PDFDownloadLink
-          document={
-            qr && (
-              <Document>
-                <InvoicePdf order={{ ...row.order, qr }} />
-              </Document>
-            )
-          }
-          fileName={`invoice_${row.orderUniqueId}.pdf`}
-          className="btn btn-dark btn-sm"
-        >
-          <FaFileInvoice /> Invoice
-        </PDFDownloadLink>
-      );
-    }
+    cell: (row) => (
+      <InvoiceDownloadCell
+        row={row}
+        generateQr={generateQr}
+      />
+    ),
   },
-
-  // ✅ Mark RTD
   {
     name: "Action",
     cell: (row) => (
-      <div className="d-flex justify-content-end">
-        <button
-          className="btn btn-sm btn-primary"
-          onClick={() => handleStatusUpdate(row.id, "Pending Labels")}
+      <div>
+        <Button
+          id={`order-action-${row.id}`}
+          color="light"
+          size="sm"
+          className="border"
         >
-          <FaCheck />Mark RTD
-        </button>
-        <button
-          className="btn btn-sm btn-danger"
-          onClick={() => handleStatusUpdate(row.id, "Cancelled")}
+          <BsThreeDotsVertical size={18} />
+        </Button>
+
+        <UncontrolledPopover
+          trigger="legacy"
+          placement="bottom-end"
+          target={`order-action-${row.id}`}
         >
-          <FaCheck />Mark Cancelled
-        </button>
+          <PopoverBody className="p-2">
+            <div className="d-flex flex-column gap-2">
+              <Button
+                color="primary"
+                size="sm"
+                onClick={() =>
+                  handleStatusUpdate(row.id, "Pending Labels")
+                }
+              >
+                <FaCheck className="me-2" />
+                Mark RTD
+              </Button>
+
+              <Button
+                color="danger"
+                size="sm"
+                onClick={() =>
+                  handleStatusUpdate(row.id, "Cancelled")
+                }
+              >
+                <FaCheck className="me-2" />
+                Mark Cancelled
+              </Button>
+            </div>
+          </PopoverBody>
+        </UncontrolledPopover>
       </div>
-    )
-  }
+    ),
+  },
 ];
 
 const presets = {
@@ -193,51 +242,53 @@ const presets = {
     "Status",
     "QR",
     "Invoice",
-    "Action"
-  ]
+    "Action",
+  ],
 };
 
-const ToAcceptList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
+const ToAcceptList = ({
+  orders,
+  fetchOrders,
+  ALL_ALLOWED_STATUSES,
+}) => {
   const dispatch = useDispatch();
 
-  const [visibleColumns, setVisibleColumns] = useState(presets["Default View"]);
+  const [visibleColumns, setVisibleColumns] = useState(
+    presets["Default View"]
+  );
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [sortDropdownOpen, setSortDropdownOpen] = useState(false);
   const [filterText, setFilterText] = useState("");
   const [selectedRows, setSelectedRows] = useState([]);
+
   const [sortConfig, setSortConfig] = useState({
     field: "orderId",
-    order: "desc"
+    order: "desc",
   });
 
+  // Modal State
+  const [orderModal, setOrderModal] = useState(false);
 
+  // Open modal with default data
+  const handleViewOrder = () => {
+    setOrderModal(true);
+  };
 
-   // Order Details Modal State
-      const [orderModal, setOrderModal] = useState(false);
-  
-      // Open Order Details Modal
-      const handleViewOrder = () => {
-          setOrderModal(true);
-      };
-  
-      // Close Order Details Modal
-      const toggleOrderModal = () => {
-          setOrderModal(false);
-      };
+  // Close modal
+  const toggleOrderModal = () => {
+    setOrderModal(false);
+  };
 
-  // ================= HELPERS =================
-
+  // Generate QR
   const generateQr = async (value) => {
     return await QRCode.toDataURL(value);
   };
 
+  // Download QR
   const downloadQR = async (row) => {
     const qr = await generateQr(
       JSON.stringify({
-        orderUniqueId:
-          row.orderUniqueId,
-        subOrderUniqueId:
-          row.subOrderUniqueId,
+        orderUniqueId: row.orderUniqueId,
+        subOrderUniqueId: row.subOrderUniqueId,
         skuNo: row.skuNo,
       })
     );
@@ -248,18 +299,19 @@ const ToAcceptList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
     link.click();
   };
 
+  // Update Status
   const handleStatusUpdate = async (id, status) => {
     dispatch({ type: "loader", loader: true });
 
     try {
       const res = await UpdateVendorOrderStatus({
         id,
-        status
+        status,
       });
 
       if (res.success) {
         fetchOrders({
-          orderStatus: ALL_ALLOWED_STATUSES
+          orderStatus: ALL_ALLOWED_STATUSES,
         });
       }
     } finally {
@@ -267,6 +319,7 @@ const ToAcceptList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
     }
   };
 
+  // Bulk Status Update
   const handleBulkStatus = async (status) => {
     if (!selectedRows.length) return;
 
@@ -274,29 +327,32 @@ const ToAcceptList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
 
     try {
       await Promise.all(
-        selectedRows.map(row =>
+        selectedRows.map((row) =>
           UpdateVendorOrderStatus({
             id: row.id,
-            status
+            status,
           })
         )
       );
 
       fetchOrders({
-        orderStatus: ALL_ALLOWED_STATUSES
+        orderStatus: ALL_ALLOWED_STATUSES,
       });
-      setSelectedRows([]); // clear selection after update
+
+      setSelectedRows([]);
     } finally {
       dispatch({ type: "loader", loader: false });
     }
   };
 
-  // ================= FILTER + SORT =================
-
-  const filteredData = orders
-    .filter(item =>
-      Object.values(item).some(val =>
-        val?.toString().toLowerCase().includes(filterText.toLowerCase())
+  // Filter and Sort
+  const filteredData = (orders || [])
+    .filter((item) =>
+      Object.values(item).some((val) =>
+        val
+          ?.toString()
+          .toLowerCase()
+          .includes(filterText.toLowerCase())
       )
     )
     .sort((a, b) => {
@@ -304,79 +360,94 @@ const ToAcceptList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
       const valA = a[field];
       const valB = b[field];
 
-      if (sortConfig.order === "desc") return valA < valB ? 1 : -1;
+      if (sortConfig.order === "desc") {
+        return valA < valB ? 1 : -1;
+      }
+
       return valA > valB ? 1 : -1;
     });
 
+  // Toggle Columns
   const toggleColumn = (colName) => {
-    setVisibleColumns(prev =>
+    setVisibleColumns((prev) =>
       prev.includes(colName)
-        ? prev.filter(c => c !== colName)
+        ? prev.filter((c) => c !== colName)
         : [...prev, colName]
     );
   };
 
-  const handleSortSelect = (field, order = "desc") => {
-    setSortConfig({ field, order });
-    setSortDropdownOpen(false);
-  };
-
+  // Table Columns
   const columnsToShow = allColumns(
     generateQr,
     downloadQR,
-    handleStatusUpdate
-  ).filter(col => visibleColumns.includes(col.name));
+    handleStatusUpdate,
+    handleViewOrder
+  ).filter((col) => visibleColumns.includes(col.name));
 
+  // Selected Rows
   const handleRowSelected = (state) => {
     setSelectedRows(state.selectedRows);
   };
 
-  // ================= UI =================
-
   return (
-
     <div>
       <Row className="mt-2">
         <Col md="12">
-          <OrderFilter />
+          <OrderListFilter />
         </Col>
+
         <Col md="12">
           <div className="d-flex justify-content-end">
-
-            {/* Columns */}
             <div className="position-relative me-2">
-
               <button
                 className="btn btn-warning btn-sm me-2"
                 disabled={!selectedRows.length}
-                onClick={handleBulkStatus("Pending Labels")}
+                onClick={() =>
+                  handleBulkStatus("Pending Labels")
+                }
               >
-                <FaCheck /> Bulk Mark Accepted ({selectedRows.length})
+                <FaCheck /> Bulk Mark Accepted (
+                {selectedRows.length})
               </button>
+
               <button
                 className="btn btn-danger btn-sm me-2"
                 disabled={!selectedRows.length}
-                onClick={handleBulkStatus("Cancelled")}
+                onClick={() =>
+                  handleBulkStatus("Cancelled")
+                }
               >
-                <FaCheck /> Bulk Mark Cancelled ({selectedRows.length})
+                <FaCheck /> Bulk Mark Cancelled (
+                {selectedRows.length})
               </button>
+
               <button
                 className="btn btn-primary btn-sm"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
+                onClick={() =>
+                  setDropdownOpen(!dropdownOpen)
+                }
               >
-                Customize Columns <RiArrowDropDownLine size={20} />
+                Customize Columns{" "}
+                <RiArrowDropDownLine size={20} />
               </button>
 
               {dropdownOpen && (
-                <div className="position-absolute bg-white border p-2 shadow" style={{
-                  maxHeight: "250px",
-                  overflowY: "auto",
-                  zIndex: 1000
-                }}>
-                  {presets["Default View"].map(col => (
-                    <label key={col}>
+                <div
+                  className="position-absolute bg-white border p-2 shadow"
+                  style={{
+                    maxHeight: "250px",
+                    overflowY: "auto",
+                    zIndex: 1000,
+                  }}
+                >
+                  {presets["Default View"].map((col) => (
+                    <label
+                      key={col}
+                      className="d-block"
+                    >
                       <input
                         type="checkbox"
+                        className="me-2"
                         checked={visibleColumns.includes(col)}
                         onChange={() => toggleColumn(col)}
                       />
@@ -387,13 +458,16 @@ const ToAcceptList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
               )}
             </div>
 
-            {/* CSV */}
             <CSVLink
-              data={selectedRows.length ? selectedRows : filteredData}
+              data={
+                selectedRows.length
+                  ? selectedRows
+                  : filteredData
+              }
               filename="pending_rtd.csv"
               className="btn btn-success btn-sm"
             >
-              Export CSV
+              Download
             </CSVLink>
           </div>
         </Col>
@@ -416,14 +490,12 @@ const ToAcceptList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
         </CardBody>
       </Card>
 
-      {/* Order Details Modal */}
+      {/* Default Order Details Modal */}
       <OrderDetailsModal
         isOpen={orderModal}
         toggle={toggleOrderModal}
       />
-
     </div>
-
   );
 };
 

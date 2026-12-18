@@ -1,6 +1,8 @@
 
 :root {
   --primary: #0a399c;
+  --primary-light: #e6edfa;
+  --primary-lighter: #f2f5fc;
   --secondary:#ffcc00;
   --sidebar-bg: #fff;
   --sidebar-hover-bg: #f4f5ff;
@@ -16,6 +18,10 @@
 .btn-primary{
   background-color: var(--primary) !important;
   color: #f4f5ff;
+}
+
+.st-light-bg {
+  background-color: var(--primary-light);
 }
 
 .text-st{

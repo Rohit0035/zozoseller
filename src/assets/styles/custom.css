@@ -32,6 +32,9 @@
   cursor: pointer;
 }
 
+.bdr-left {
+  border-left: 3px solid var(--primary) !important;
+}
 
 /* daterange css start */
 

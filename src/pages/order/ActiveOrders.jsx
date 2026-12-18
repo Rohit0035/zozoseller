@@ -56,7 +56,7 @@ const ActiveOrders = () => {
 
     const [selectedWarehouse, setSelectedWarehouse] = useState(null);
     const [selectedStat, setSelectedStat] = useState(FOCUS_STATUSES.TO_ACCEPT);
-    
+
     // Data now strictly holds only the orders fetched for the active tab
     const [data, setData] = useState([]);
     const [filteredData, setFilteredData] = useState([]);
@@ -77,9 +77,8 @@ const ActiveOrders = () => {
     };
 
     const getCounterClass = (item) => {
-        return `mb-2 border rounded py-2 px-2 ${
-            selectedStat === item ? 'border-primary bg-light' : ''
-        }`;
+        return `mb-2 rounded-3 py-2 px-2 ${selectedStat === item ? 'border-warning bg-light' : ''
+            }`;
     };
 
     // Refetch callback to pass down to child components (refreshes current tab after actions)
@@ -155,8 +154,8 @@ const ActiveOrders = () => {
         dispatch({ type: 'loader', loader: true });
 
         try {
-            const apiStatuses = targetStat === FOCUS_STATUSES.ALL 
-                ? ALL_ALLOWED_STATUSES 
+            const apiStatuses = targetStat === FOCUS_STATUSES.ALL
+                ? ALL_ALLOWED_STATUSES
                 : STATUS_GROUPS[targetStat];
 
             const finalQuery = {
@@ -214,11 +213,11 @@ const ActiveOrders = () => {
                     orderStatus: ALL_ALLOWED_STATUSES,
                     fulfillmentBy: 'Seller'
                 });
-                
+
                 if (response.success) {
                     const groupedCounts = Object.keys(STATUS_GROUPS).reduce((acc, key) => {
                         // Check against original unformatted orderStatus
-                        acc[key] = response.data.filter(order => 
+                        acc[key] = response.data.filter(order =>
                             STATUS_GROUPS[key].includes(order.orderStatus)
                         ).length;
                         return acc;
@@ -287,7 +286,7 @@ const ActiveOrders = () => {
                 </Col>
 
                 <Col lg="12">
-                   <ZozoKartFeedback/>
+                    <ZozoKartFeedback />
                 </Col>
             </Row>
 
@@ -298,12 +297,12 @@ const ActiveOrders = () => {
                 {orderGroups.map((item) => (
                     <Col md="" key={item}>
                         <div
-                            className={getCounterClass(item)}
+                            className={`st-light-bg bdr-left  ${getCounterClass(item)}`}
                             onClick={() => handleCounterClick(item)}
-                            style={{ cursor: 'pointer' }}
+                            style={{ cursor: "pointer" }}
                         >
-                            <h5 className='mb-0'>{counts[item] || 0}</h5>
-                            <small style={{ fontSize: '12px' }}>{item}</small>
+                            <h5 className="mb-0">{counts[item] || 0}</h5>
+                            <small style={{ fontSize: "12px" }}>{item}</small>
                         </div>
                     </Col>
                 ))}

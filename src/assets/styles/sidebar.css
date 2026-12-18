@@ -18,9 +18,19 @@
   color: #000;
 }
 
-.sidebar-link .icon {
+/* .sidebar-link .icon {
   font-size: 16px;
   color: var(--primary);
+} */
+
+.sidebar-link .icon {
+    font-size: 20px;
+    color: var(--primary);
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-light);
+    border-radius: 5px;
+    margin: 0 auto;
 }
 
 /* .hover-menu {
@@ -75,6 +85,8 @@
   gap: 8px;
   z-index: 1050;
   box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  border-top: 5px solid #ffcc00;
+  border-radius: 10px;
 }
 
 
@@ -87,7 +99,7 @@
   font-size: 14px;
   color: #aaa;
   transition: all 0.2s ease;
-  line-height: 16px;
+  line-height: 20px;
 }
 
 .hover-item:hover {
