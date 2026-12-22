@@ -860,7 +860,7 @@ const SelectFiltersShipments = ({ onApply }) => {
                 <div className="mx-auto">
                     <Button
                         id="downloadReport"
-                        className="btn btn-primary btn-sm border-0"
+                        className="btn btn-warning text-white btn-sm border-0"
                     >
                         Download Report
                     </Button>

@@ -31,7 +31,7 @@ const PaymentIndex = () => {
                 </Col>
                 <Col md="6">
                     <div className='d-flex justify-content-end justify-content-md-end'>
-                        <Link to="/payment-report" className='btn btn-light bg-light border btn-sm me-1'>Download Invoice / Reports</Link>
+                        <Link to="/payment-report" className='btn btn-warning  border-0 text-white btn-sm me-1'>Download Invoice / Reports</Link>
                         <Link to="#" onClick={() => setSettlementOpen(true)} className='btn btn-light bg-light border btn-sm me-1'>View Statements</Link>
                         <Link to="/settlement-dashboard" className='btn btn-primary btn-sm'>View Order-wise Settlements</Link>
                     </div>

@@ -39,7 +39,7 @@ const HelpfulLinks = () => {
             <Card
               tag="a"
               href={item.link}
-              className="h-100 rounded-3 text-decoration-none text-dark bg-light"
+              className="h-100 text-decoration-none text-dark rounded-3 st-light-bg bdr-left"
             >
               <CardBody className="p-3">
                 <div className="d-flex align-items-center justify-content-between mb-3">

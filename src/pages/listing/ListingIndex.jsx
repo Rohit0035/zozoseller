@@ -13,7 +13,7 @@ import AddVariantSidebar from './AddVariantSidebar';
 
 const ListingIndex = () => {
 
-      const [isOpen, setIsOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
 
 
     const [videoModal, setVideoModal] = useState(false);
@@ -61,11 +61,11 @@ const ListingIndex = () => {
 
 
     const handleContinue = (selectedProduct) => {
-    console.log("Selected Product:", selectedProduct);
+        console.log("Selected Product:", selectedProduct);
 
-    // Call your API here
-    setIsOpen(false);
-  };
+        // Call your API here
+        setIsOpen(false);
+    };
 
     return (
         <>
@@ -106,18 +106,18 @@ const ListingIndex = () => {
                 </Col>
             </Row>
 
-             <AdsRecommendation/>
+            <AdsRecommendation />
 
             {/* status card listing start */}
             <Row className='mt-3'>
                 <Col xs="6" sm="3" md="4" lg="2" className="mb-2">
                     <Link className='text-decoration-none' onClick={() => setActiveFilter("All")}>
-                        <Card className='bg-light p-2'
-                            style={{ border: activeFilter === "All" ? "2px solid #007bff" : "none", }}>
+                        <Card className='st-light-bg bdr-left p-2 rounded-3'
+                            style={{ border: activeFilter === "All" ? "1px solid #007bff" : "none", }}>
                             <div className="d-flex justify-content-between align-items-center">
                                 <h4 className='mb-0'>{listingCounts.All}</h4>
                                 <span id="listTooltip" style={{ cursor: 'pointer' }}>
-                                    <FaList  className='d-none d-sm-block'/>
+                                    <FaList className='d-none d-sm-block' />
                                 </span>
                                 <UncontrolledTooltip placement="top" target="listTooltip">
                                     View List
@@ -129,12 +129,12 @@ const ListingIndex = () => {
                 </Col>
                 <Col xs="6" sm="3" md="4" lg="2" className="mb-2">
                     <Link className='text-decoration-none' onClick={() => setActiveFilter("Active")}>
-                        <Card className='bg-light p-2'
-                            style={{ border: activeFilter === "Active" ? "2px solid #007bff" : "none", }}>
+                        <Card className='st-light-bg bdr-left p-2 rounded-3'
+                            style={{ border: activeFilter === "Active" ? "1px solid #007bff" : "none", }}>
                             <div className="d-flex justify-content-between align-items-center">
                                 <h4 className='mb-0'>{listingCounts.Active}</h4>
                                 <span id="listTooltip" style={{ cursor: 'pointer' }}>
-                                    <FaList  className='d-none d-sm-block'/>
+                                    <FaList className='d-none d-sm-block' />
                                 </span>
                                 <UncontrolledTooltip placement="top" target="listTooltip">
                                     View List
@@ -146,14 +146,14 @@ const ListingIndex = () => {
                 </Col>
                 <Col xs="6" sm="3" md="4" lg="2" className="mb-2">
                     <Link className='text-decoration-none' onClick={() => setActiveFilter("ReadyForActivation")}>
-                        <Card className='bg-light p-2' style={{
+                        <Card className='st-light-bg bdr-left p-2 rounded-3' style={{
                             border:
-                                activeFilter === "ReadyForActivation" ? "2px solid #007bff" : "none",
+                                activeFilter === "ReadyForActivation" ? "1px solid #007bff" : "none",
                         }}>
                             <div className="d-flex justify-content-between align-items-center">
                                 <h4 className='mb-0'>{listingCounts.ReadyForActivation}</h4>
                                 <span id="listTooltip" style={{ cursor: 'pointer' }}>
-                                    <FaList  className='d-none d-sm-block'/>
+                                    <FaList className='d-none d-sm-block' />
                                 </span>
                                 <UncontrolledTooltip placement="top" target="listTooltip">
                                     View List
@@ -165,14 +165,14 @@ const ListingIndex = () => {
                 </Col>
                 <Col xs="6" sm="3" md="4" lg="2" className="mb-2">
                     <Link className='text-decoration-none' onClick={() => setActiveFilter("Blocked")}>
-                        <Card className='bg-light p-2' style={{
+                        <Card className='st-light-bg bdr-left p-2 rounded-3' style={{
                             border:
-                                activeFilter === "Blocked" ? "2px solid #007bff" : "none",
+                                activeFilter === "Blocked" ? "1px solid #007bff" : "none",
                         }}>
                             <div className="d-flex justify-content-between align-items-center">
                                 <h4 className='mb-0'>{listingCounts.Blocked}</h4>
                                 <span id="listTooltip" style={{ cursor: 'pointer' }}>
-                                    <FaList  className='d-none d-sm-block'/>
+                                    <FaList className='d-none d-sm-block' />
                                 </span>
                                 <UncontrolledTooltip placement="top" target="listTooltip">
                                     View List
@@ -184,14 +184,14 @@ const ListingIndex = () => {
                 </Col>
                 <Col xs="6" sm="3" md="4" lg="2" className="mb-2">
                     <Link className='text-decoration-none' onClick={() => setActiveFilter("Inactive")}>
-                        <Card className='bg-light p-2' style={{
+                        <Card className='st-light-bg bdr-left p-2 rounded-3' style={{
                             border:
-                                activeFilter === "Inactive" ? "2px solid #007bff" : "none",
+                                activeFilter === "Inactive" ? "1px solid #007bff" : "none",
                         }}>
                             <div className="d-flex justify-content-between align-items-center">
                                 <h4 className='mb-0'>{listingCounts.Inactive}</h4>
                                 <span id="listTooltip" style={{ cursor: 'pointer' }}>
-                                    <FaList  className='d-none d-sm-block'/>
+                                    <FaList className='d-none d-sm-block' />
                                 </span>
                                 <UncontrolledTooltip placement="top" target="listTooltip">
                                     View List
@@ -203,14 +203,14 @@ const ListingIndex = () => {
                 </Col>
                 <Col xs="6" sm="3" md="4" lg="2" className="mb-2">
                     <Link className='text-decoration-none' onClick={() => setActiveFilter("Deleted")}>
-                        <Card className='bg-light p-2' style={{
+                        <Card className='st-light-bg bdr-left p-2 rounded-3' style={{
                             border:
-                                activeFilter === "Deleted" ? "2px solid #007bff" : "none",
+                                activeFilter === "Deleted" ? "1px solid #007bff" : "none",
                         }}>
                             <div className="d-flex justify-content-between align-items-center">
                                 <h4 className='mb-0'>{listingCounts.Deleted}</h4>
                                 <span id="listTooltip" style={{ cursor: 'pointer' }}>
-                                    <FaList  className='d-none d-sm-block'/>
+                                    <FaList className='d-none d-sm-block' />
                                 </span>
                                 <UncontrolledTooltip placement="top" target="listTooltip">
                                     View List
@@ -225,7 +225,7 @@ const ListingIndex = () => {
 
 
             {/* ListingVideoNotice */}
-            <ListingVideoNotice/>
+            <ListingVideoNotice />
 
             {/* List start */}
 
@@ -260,10 +260,10 @@ const ListingIndex = () => {
             </Modal>
 
             <AddVariantSidebar
-        isOpen={isOpen}
-        toggle={() => setIsOpen(false)}
-        onContinue={handleContinue}
-      />
+                isOpen={isOpen}
+                toggle={() => setIsOpen(false)}
+                onContinue={handleContinue}
+            />
 
         </>
     );

@@ -702,9 +702,8 @@ const ListingProduct = ({ setListingCounts, activeFilter }) => {
                             <CSVLink
                                 data={selectedRows.length ? selectedRows : filteredData}
                                 headers={csvHeaders} // Use the new csvHeaders
-                                style={{ backgroundColor: '#02339a' }}
                                 filename="product_list.csv"
-                                className="btn btn-success text-white btn-sm"
+                                className="btn btn-warning text-white btn-sm"
                             >
                                 Download
                             </CSVLink>

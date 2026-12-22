@@ -169,18 +169,13 @@ const ApprovalRequests = () => {
                             className="text-decoration-none"
                         >
                             <Card
-                                className="h-100 border-0 shadow-sm bg-light"
-                                style={{
-                                    borderRadius: "14px",
-                                    borderBottom: `3px solid ${item.bgColor}`,
-                                    transition: "all 0.2s ease"
-                                }}
+                                className="h-100 shadow-sm st-light-bg bdr-left rounded-4"
                             >
                                 <CardBody className="p-3">
                                     <div className="d-flex justify-content-between align-items-start">
 
                                         <div>
-                                            <div className="text-uppercase fw-semibold text-secondary mb-2"
+                                            <div className="text-uppercase fw-semibold text-secondary mb-1"
                                                 style={{
                                                     fontSize: "12px",
                                                     letterSpacing: "0.6px"
@@ -190,7 +185,7 @@ const ApprovalRequests = () => {
                                             </div>
 
                                             <h2
-                                                className="fw-bold mb-2"
+                                                className="fw-bold mb-1"
                                                 style={{
                                                     color: "#183B65",
                                                     fontSize: "30px"
@@ -250,8 +245,8 @@ const ApprovalRequests = () => {
                         </Col>
                         <Col className="text-end">
                             <CSVLink data={filteredData} filename="request_list.csv">
-                                <Button color="success">
-                                    <FaDownload className="me-1" /> Export CSV
+                                <Button color="warning" className='btn btn-sm text-white'>
+                                    <FaDownload className="me-1" />  Download 
                                 </Button>
                             </CSVLink>
                         </Col>

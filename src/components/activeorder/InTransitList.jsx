@@ -10,6 +10,7 @@ import {
   Row
 } from "reactstrap";
 import { RiArrowDropDownLine } from "react-icons/ri";
+import OrderListFilter from "./OrderListFilter";
 
 const allColumns = [
   {
@@ -93,17 +94,10 @@ const InTransitList = ({ orders = [], fetchOrders, ALL_ALLOWED_STATUSES }) => {
   return (
     <div>
       <Row className="mt-2">
-        <Col md="6" className="mb-2">
-          <input
-            type="text"
-            className="form-control"
-            placeholder="Search by Order ID, Product Info, Status"
-            style={{ maxWidth: "250px" }}
-            value={filterText}
-            onChange={e => setFilterText(e.target.value)}
-          />
+        <Col md="12" className="mb-2">
+          <OrderListFilter/>
         </Col>
-        <Col md="6">
+        <Col md="12">
           <div className="d-flex align-items-end justify-content-end">
             {/* Customize Columns */}
             <div className="position-relative me-2">
@@ -159,9 +153,9 @@ const InTransitList = ({ orders = [], fetchOrders, ALL_ALLOWED_STATUSES }) => {
             <CSVLink
               data={selectedRows.length ? selectedRows : filteredData}
               filename="in_transit_orders.csv"
-              className="btn btn-success btn-sm"
+              className="btn btn-warning text-white btn-sm"
             >
-              Export CSV
+              Download
             </CSVLink>
           </div>
         </Col>

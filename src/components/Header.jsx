@@ -7,6 +7,7 @@ import {
 } from 'reactstrap';
 import { FaAngleLeft, FaAngleRight, FaBars, FaHome } from 'react-icons/fa';
 import LogoLg from '../assets/images/logo-lg.png'
+import LogLight from '../assets/images/logo/logo-foot.png'
 import { FaUserCircle, FaBell } from 'react-icons/fa';
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 
@@ -59,10 +60,11 @@ export default function Header({ toggleSidebar, toggleCollapse }) {
       <Navbar className="border-bottom st-bg justify-content-between sticky-top">
         <div className="d-lg-none d-flex align-items-center">
           <Button color="link" className="d-lg-none" onClick={toggleSidebar}>
-            <FaBars color="#02339a" />
+            <FaBars color="#fff" />
           </Button>
           <NavbarBrand className="mb-0 h1 ms-2 d-lg-none">
-            <img src={LogoLg} alt="Zozo logo" width="100px" />
+            <img src={LogoLg} alt="Zozo logo" width="100px" className='d-none d-sm-block' />
+            <img src={LogLight} alt="Zozo logo" width="100px" className='d-block d-sm-none'/>
           </NavbarBrand>
         </div>
         <div className="d-none d-lg-block">
@@ -84,7 +86,7 @@ export default function Header({ toggleSidebar, toggleCollapse }) {
             Seller Hub
           </span>
         </div>
-        <div className=''>
+        <div className='d-none d-sm-block'>
            <ZozoSerach />
         </div>
         <div className="d-flex gap-1">

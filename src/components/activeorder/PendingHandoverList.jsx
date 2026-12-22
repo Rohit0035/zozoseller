@@ -5,6 +5,7 @@ import { Card, CardBody, Col, Row } from "reactstrap";
 import { RiArrowDropDownLine } from "react-icons/ri";
 import { UpdateVendorOrderStatus } from "../../api/vendorOrderAPI";
 import { useDispatch } from "react-redux";
+import OrderListFilter from "./OrderListFilter";
 
 // ✅ Columns with Action
 const allColumns = handleSingleHandover => [
@@ -146,17 +147,11 @@ const PendingHandoverList = ({
   return (
     <div>
       <Row className="mt-2">
-        <Col md="6">
-          <input
-            type="text"
-            className="form-control"
-            placeholder="Search..."
-            value={filterText}
-            onChange={e => setFilterText(e.target.value)}
-          />
+        <Col md="12">
+           <OrderListFilter/>
         </Col>
 
-        <Col md="6">
+        <Col md="12">
           <div className="d-flex justify-content-end">
             {/* Columns */}
             <div className="position-relative me-2">
@@ -203,9 +198,9 @@ const PendingHandoverList = ({
             <CSVLink
               data={selectedRows.length ? selectedRows : filteredData}
               filename="pending_handover.csv"
-              className="btn btn-success btn-sm"
+              className="btn btn-warning text-white btn-sm"
             >
-              Export CSV
+              Download
             </CSVLink>
           </div>
         </Col>

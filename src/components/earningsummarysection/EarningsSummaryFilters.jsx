@@ -272,7 +272,7 @@ const EarningsSummaryFilters = ({
             {/* Download */}
             <Link
                 to="/payment-report"
-                className="border st-bg btn btn-primary btn-sm"
+                className="border text-white btn btn-warning btn-sm"
             // onClick={onDownload}
             >
                 ↓ Download Report

@@ -24,6 +24,7 @@ import QRCode from "qrcode";
 import { Document, PDFDownloadLink } from "@react-pdf/renderer";
 import InvoicePdf from "./InvoicePdf";
 import { FaFileInvoice, FaQrcode } from "react-icons/fa";
+import OrderListFilter from "./OrderListFilter";
 
 const allColumns = (generateQr, downloadQR) => [
 	{
@@ -104,25 +105,25 @@ const allColumns = (generateQr, downloadQR) => [
 ];
 
 const generateQr = async (value) => {
-		return await QRCode.toDataURL(value);
-	};
+	return await QRCode.toDataURL(value);
+};
 
-	const downloadQR = async (row) => {
-		const qr = await generateQr(
-			JSON.stringify({
-				orderUniqueId:
-					row.orderUniqueId,
-				subOrderUniqueId:
-					row.subOrderUniqueId,
-				skuNo: row.skuNo,
-			})
-		);
+const downloadQR = async (row) => {
+	const qr = await generateQr(
+		JSON.stringify({
+			orderUniqueId:
+				row.orderUniqueId,
+			subOrderUniqueId:
+				row.subOrderUniqueId,
+			skuNo: row.skuNo,
+		})
+	);
 
-		const link = document.createElement("a");
-		link.href = qr;
-		link.download = `${row.orderUniqueId}_qr.png`;
-		link.click();
-	};
+	const link = document.createElement("a");
+	link.href = qr;
+	link.download = `${row.orderUniqueId}_qr.png`;
+	link.click();
+};
 
 const presets = {
 	"Default View": allColumns(generateQr, downloadQR).map(col => col.name),
@@ -185,9 +186,9 @@ const PendingLabelsList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
 	};
 
 	const columnsToShow = allColumns(generateQr,
-    downloadQR).filter(col =>
-		visibleColumns.includes(col.name)
-	);
+		downloadQR).filter(col =>
+			visibleColumns.includes(col.name)
+		);
 
 	const openLabelModal = () => {
 		const init = {};
@@ -308,17 +309,11 @@ const PendingLabelsList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
 	return (
 		<div>
 			<Row className="mt-2">
-				<Col md="6">
-					<input
-						type="text"
-						className="form-control"
-						placeholder="Search..."
-						value={filterText}
-						onChange={e => setFilterText(e.target.value)}
-					/>
+				<Col md="12">
+					<OrderListFilter />
 				</Col>
 
-				<Col md="6">
+				<Col md="12">
 					<div className="d-flex justify-content-end">
 						{/* <button
 							className="btn btn-danger btn-sm me-2"
@@ -366,9 +361,9 @@ const PendingLabelsList = ({ orders, fetchOrders, ALL_ALLOWED_STATUSES }) => {
 						<CSVLink
 							data={selectedRows.length ? selectedRows : filteredData}
 							filename="pending_labels.csv"
-							className="btn btn-success btn-sm"
+							className="btn btn-warning text-white btn-sm"
 						>
-							Export CSV
+							Download
 						</CSVLink>
 					</div>
 				</Col>

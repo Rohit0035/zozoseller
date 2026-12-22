@@ -325,36 +325,29 @@ const InventoryIndex = () => {
       </Row>
 
       {/* Inventory Summary Counters */}
-      <Row className="row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-3">
+      <Row className="row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 mb-3">
         {counters.map((item, index) => (
           <Col key={index}>
             <Card
-              className="h-100 border-0 shadow-sm bg-light"
+              className="h-100 rounded-3 shadow-sm st-light-bg bdr-left"
               onClick={() => setActiveFilter(item.title)}
               style={{
-                borderRadius: "14px",
-                borderBottom: `3px solid ${item.bgColor}`,
                 cursor: "pointer",
                 outline: activeFilter === item.title
-                  ? `2px solid ${item.bgColor}`
+                  ? `1px solid#`
                   : "none",
-                outlineOffset: activeFilter === item.title ? "1px" : "0"
+                // outlineOffset: activeFilter === item.title ? "1px" : "0"
               }}
             >
               <CardBody className="p-3">
                 <div className="d-flex justify-content-between align-items-center">
 
                   <div>
-                    <h2
+                    <h4
                       className="fw-bold mb-1"
-                      style={{
-                        color: "#183B65",
-                        fontSize: "30px",
-                        lineHeight: "1.3"
-                      }}
                     >
                       {item.count}
-                    </h2>
+                    </h4>
 
                     <h6 className="mb-1 fw-semibold text-secondary">
                       {item.title}
@@ -484,10 +477,9 @@ const InventoryIndex = () => {
             <CSVLink
               data={selectedRows.length ? selectedRows : filteredData}
               filename="inventory_list.csv"
-              style={{ backgroundColor: "#02339a" }}
-              className="btn btn-success text-white btn-sm"
+              className="btn btn-warning text-white btn-sm"
             >
-              Export CSV
+              Download CSV
             </CSVLink>
           </div>
         </Col>

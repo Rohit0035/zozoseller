@@ -353,12 +353,11 @@ const Fines = () => {
                         </div>
 
                         <Button
-                            color="primary"
-                            outline
+                            color="warning"
                             size="sm"
                             onClick={handleDownload}
                             disabled={!filteredData.length}
-                            className="d-flex align-items-center gap-2"
+                            className="d-flex align-items-center text-white gap-2"
                         >
                             <FaDownload />
                             Download CSV

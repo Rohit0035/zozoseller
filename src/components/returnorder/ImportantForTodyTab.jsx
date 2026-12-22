@@ -696,26 +696,17 @@ const ImportantForTodyTab = () => {
                     <Col key={index}>
                         <Link to="#" className='text-decoration-none'>
                             <Card
-                                className="h-100 border-0 shadow-sm bg-light"
-                                style={{
-                                    borderRadius: "14px",
-                                    borderBottom: `3px solid ${item.bgColor}`
-                                }}
+                                className="h-100 rounded-3 shadow-sm st-light-bg bdr-left"
                             >
-                                <CardBody className="p-3">
+                                <CardBody className="">
                                     <div className="d-flex justify-content-between align-items-center">
                                         <div>
-                                            <h2
-                                                className="fw-bold mb-2"
-                                                style={{
-                                                    color: "#183B65",
-                                                    fontSize: "30px",
-                                                    lineHeight: "1.3"
-                                                }}
+                                            <h4
+                                                className="fw-bold mb-1"
                                             >
                                                 {item.count}
-                                            </h2>
-                                            <h6 className="mb-2 fw-semibold text-secondary">
+                                            </h4>
+                                            <h6 className="mb-1 fw-bold text-secondary small">
                                                 {item.title}
                                             </h6>
                                             <div className="d-flex align-items-center gap-1">
@@ -843,7 +834,7 @@ const ImportantForTodyTab = () => {
                                 : filteredAndSortedData
                         }
                         filename="return_orders.csv"
-                        className="btn btn-success btn-sm"
+                        className="btn btn-warning text-white btn-sm"
                     >
                         Download
                     </CSVLink>

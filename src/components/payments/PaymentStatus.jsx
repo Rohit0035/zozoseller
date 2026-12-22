@@ -35,12 +35,12 @@ const PaymentStatus = () => {
     ];
 
     return (
-        <Row className="g-1">
+        <Row className="g-2">
 
             {payments.map((item, index) => (
                 <Col lg={3} md={6} sm={6} key={index}>
                     <Link to="/payment-detail" className="text-decoration-none">
-                        <Card className="h-100 border rounded-3 bg-light">
+                        <Card className="h-100  rounded-3 st-light-bg bdr-left">
                             <CardBody className="p-3">
 
                                 <div className="d-flex justify-content-between align-items-center mb-1">
@@ -103,7 +103,7 @@ const PaymentStatus = () => {
             {/* Total Outstanding Amount */}
             <Col lg={3} md={6} sm={6}>
                 <Link to="#" className="text-decoration-none">
-                    <Card className="h-100 border rounded-3 bg-light">
+                    <Card className="h-100 rounded-3 st-light-bg bdr-left">
                         <CardBody className="p-3">
 
                             <div className="text-secondary small mb-1">

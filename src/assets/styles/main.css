@@ -4,6 +4,8 @@
   --primary-light: #e6edfa;
   --primary-lighter: #f2f5fc;
   --secondary:#ffcc00;
+  --secondary-light: #fff5cc;
+  --secondary-lighter: #fffae6;
   --sidebar-bg: #fff;
   --sidebar-hover-bg: #f4f5ff;
   --text-color: #1a1a1a;
@@ -21,7 +23,11 @@
 }
 
 .st-light-bg {
-  background-color: var(--primary-light);
+  background-color: var(--primary-light) !important;
+}
+
+.st-light-bg:hover {
+ background-color: var(--secondary-light) !important;
 }
 
 .text-st{

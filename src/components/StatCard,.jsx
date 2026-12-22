@@ -38,10 +38,8 @@ const StatCard = ({
 
   return (
     <Card
-      className="h-100 shadow-sm mb-2 bg-light border-0"
-      style={{
-        borderRight: `2px solid ${color}`
-      }}
+      className="h-100 shadow-sm mb-2 st-light-bg ronded-4 bdr-left"
+      
     >
       <CardBody className="p-3">
 

@@ -147,8 +147,8 @@ const SettlementHeader = ({
 
                 <Col xs="12" md="auto" className="ms-md-auto">
                     <Button
-                        color="primary"
-                        className="w-100"
+                        color="warning"
+                        className="w-100 text-white"
                         onClick={onDownload}
                     >
                         <FaDownload className="me-2" />

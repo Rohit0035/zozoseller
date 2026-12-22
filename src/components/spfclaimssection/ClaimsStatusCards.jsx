@@ -39,9 +39,9 @@ const ClaimsStatusCards = ({
                             onClick={() =>
                                 setSelectedStatus(active ? "All" : status)
                             }
-                            className={`h-100 bg-light shadow-sm ${active
+                            className={`h-100 rounded-3 st-light-bg bdr-left shadow-sm ${active
                                     ? "border-primary bg-warning-subtle"
-                                    : "border-light"
+                                    : ""
                                 }`}
                             style={{ cursor: "pointer" }}
                         >

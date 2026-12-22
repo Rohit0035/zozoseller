@@ -9,7 +9,7 @@ const CancellationStatsCard = ({
 }) => {
   return (
     <Card
-      className="rounded-4 bg-light border"
+      className="rounded-3 st-light-bg bdr-left"
     >
       <CardBody className="px-3 py-3">
         <Row>

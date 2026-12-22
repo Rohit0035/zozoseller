@@ -363,8 +363,9 @@ const CancelledOrders = () => {
                                     </div>
 
                                     <Button
-                                        color="primary"
+                                        color="warning"
                                         size="sm"
+                                        className="text-white"
                                         onClick={handleDownload}
                                     >
                                         Download Order List

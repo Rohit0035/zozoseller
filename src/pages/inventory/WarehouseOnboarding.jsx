@@ -211,10 +211,9 @@ const WarehouseOnboarding = () => {
                             data={selectedRows.length ? selectedRows : filteredAndSortedData}
                             headers={csvHeaders}
                             filename={`warehouse_onboarding_list_${new Date().toISOString().slice(0, 10)}.csv`}
-                            className="btn btn-success text-white btn-sm"
-                            style={{ backgroundColor: '#02339a' }}
+                            className="btn btn-warning text-white btn-sm"
                         >
-                            Export CSV
+                            Download CSV
                         </CSVLink>
                     </div>
                 </Col>

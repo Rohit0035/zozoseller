@@ -14,6 +14,7 @@ import { Document, PDFDownloadLink } from "@react-pdf/renderer";
 import InvoicePdf from "./InvoicePdf";
 import { UpdateVendorOrderStatus } from "../../api/vendorOrderAPI";
 import { useDispatch } from "react-redux";
+import OrderListFilter from "./OrderListFilter";
 
 // ✅ Keep same structure
 const allColumns = (generateQr, downloadQR, handleStatusUpdate) => [
@@ -251,16 +252,11 @@ const PendingRTDList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
   return (
     <div>
       <Row className="mt-2">
-        <Col md="6">
-          <input
-            className="form-control"
-            placeholder="Search..."
-            value={filterText}
-            onChange={(e) => setFilterText(e.target.value)}
-          />
+        <Col md="12">
+         <OrderListFilter/>
         </Col>
 
-        <Col md="6">
+        <Col md="12">
           <div className="d-flex justify-content-end">
 
             {/* Columns */}
@@ -304,9 +300,9 @@ const PendingRTDList = ({ orders, fetchOrders,ALL_ALLOWED_STATUSES }) => {
             <CSVLink
               data={selectedRows.length ? selectedRows : filteredData}
               filename="pending_rtd.csv"
-              className="btn btn-success btn-sm"
+              className="btn btn-warning btn-sm text-white"
             >
-              Export CSV
+              Download
             </CSVLink>
           </div>
         </Col>

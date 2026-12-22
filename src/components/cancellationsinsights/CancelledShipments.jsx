@@ -339,11 +339,11 @@ const CancelledShipments = ({
             {/* Top Filters */}
             <Row className="mt-3 g-3">
 
-                <Col md="6">
+                <Col md="5">
                     <SalesPeriodShipment />
                 </Col>
 
-                <Col md="6">
+                <Col md="7">
                     <SelectFiltersShipments />
                 </Col>
 

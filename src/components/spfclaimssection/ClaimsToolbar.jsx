@@ -73,7 +73,7 @@ const ClaimsToolbar = ({
 
   const [returnPacketOpen, setReturnPacketOpen] = useState(false);
 
-      const [receivedIssueOpen, setReceivedIssueOpen] = useState(false);
+  const [receivedIssueOpen, setReceivedIssueOpen] = useState(false);
 
 
 
@@ -97,8 +97,8 @@ const ClaimsToolbar = ({
         {/* Download Report */}
         <UncontrolledDropdown>
           <DropdownToggle
-            color="white"
-            className="border border-primary text-primary"
+            color="warning"
+            className="border border-warning text-white"
           >
             Download Report <FiChevronDown />
           </DropdownToggle>
@@ -137,9 +137,9 @@ const ClaimsToolbar = ({
           </DropdownToggle>
 
           <DropdownMenu end>
-           
+
             <DropdownItem
-             onClick={() => setReceivedIssueOpen(true)}
+              onClick={() => setReceivedIssueOpen(true)}
             >
               Issue(s) with a received return packet
             </DropdownItem>
@@ -196,10 +196,10 @@ const ClaimsToolbar = ({
 
 
       {/* recived */}
-       <ReceivedReturnPacketIssueSidebar
-                isOpen={receivedIssueOpen}
-                toggle={() => setReceivedIssueOpen(false)}
-            />
+      <ReceivedReturnPacketIssueSidebar
+        isOpen={receivedIssueOpen}
+        toggle={() => setReceivedIssueOpen(false)}
+      />
 
 
     </>

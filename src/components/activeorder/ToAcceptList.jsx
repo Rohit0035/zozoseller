@@ -465,7 +465,7 @@ const ToAcceptList = ({
                   : filteredData
               }
               filename="pending_rtd.csv"
-              className="btn btn-success btn-sm"
+              className="btn btn-warning text-white btn-sm"
             >
               Download
             </CSVLink>
